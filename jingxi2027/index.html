@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<title>跨年惊喜礼盒 · 待拆开</title>
+<meta name="description" content="你有一份跨年惊喜礼盒待拆开，限时领取。">
+<meta property="og:title" content="跨年惊喜礼盒 · 待拆开">
+<meta property="og:description" content="我拆完了，里面的东西绝了，你也拆拆。">
+<style>
+  *{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html,body{height:100%}
+  body{font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;
+    overflow:hidden;height:100dvh;color:#fff;background:#1a0b2e}
+  .stage{height:100dvh;max-width:480px;margin:0 auto;display:flex;flex-direction:column;align-items:center;
+    padding:calc(env(safe-area-inset-top) + 20px) 22px calc(env(safe-area-inset-bottom) + 16px);position:relative}
+  .hidden{display:none!important}
+
+  /* stage 1: gift bait */
+  #s1{background:radial-gradient(120% 90% at 50% 0%,#7b2ff7 0%,#4a148c 48%,#22064a 100%)}
+  .spark{position:absolute;border-radius:50%;background:radial-gradient(circle,#ffe9a8 0%,rgba(255,201,60,0) 70%);
+    pointer-events:none;animation:tw 2.6s ease-in-out infinite}
+  @keyframes tw{0%,100%{opacity:.15;transform:scale(.6)}50%{opacity:.95;transform:scale(1.25)}}
+  .badge{font-size:12px;letter-spacing:.35em;color:#ffd76a;border:1px solid rgba(255,215,106,.55);
+    padding:5px 14px 5px 18px;border-radius:999px;background:rgba(0,0,0,.2);z-index:2}
+  #s1 h1{margin-top:14px;font-size:46px;font-weight:900;letter-spacing:.05em;text-align:center;line-height:1.15;z-index:2;
+    background:linear-gradient(180deg,#fff3c4,#ffd23e 55%,#ff9d00);
+    -webkit-background-clip:text;background-clip:text;color:transparent;
+    filter:drop-shadow(0 6px 20px rgba(255,160,0,.35))}
+  #s1 .sub{margin-top:8px;font-size:14px;color:#e6d5ff;letter-spacing:.22em;z-index:2}
+  .gift-wrap{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;z-index:2;width:100%}
+  .gift{font-size:150px;line-height:1;cursor:pointer;animation:bob 2s ease-in-out infinite;
+    filter:drop-shadow(0 26px 34px rgba(0,0,0,.5))}
+  @keyframes bob{0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(-14px) rotate(2deg)}}
+  .gift.shake{animation:shake .09s linear infinite}
+  @keyframes shake{0%{transform:translate(2px,0) rotate(2deg)}50%{transform:translate(-2px,1px) rotate(-2deg)}100%{transform:translate(2px,-1px) rotate(2deg)}}
+  .loading{margin-top:26px;font-size:15px;color:#e6d5ff;letter-spacing:.12em;min-height:22px;text-align:center}
+  .bar{width:min(76vw,300px);height:10px;border-radius:99px;background:rgba(255,255,255,.2);margin-top:14px;overflow:hidden}
+  .bar i{display:block;height:100%;width:0;border-radius:99px;background:linear-gradient(90deg,#ffd23e,#ff9d00);transition:width .4s ease}
+  .btn{border:none;cursor:pointer;font-family:inherit;font-weight:900;border-radius:999px;transition:transform .12s}
+  .btn:active{transform:scale(.96)}
+  .btn-main{margin-top:26px;width:min(84vw,340px);padding:17px 0;font-size:21px;letter-spacing:.14em;color:#4a148c;
+    background:linear-gradient(180deg,#ffe98a,#ffc61a 55%,#ff9d00);box-shadow:0 12px 30px rgba(255,150,0,.45)}
+  .foot{font-size:11px;color:rgba(230,213,255,.6);letter-spacing:.08em;text-align:center;z-index:2}
+
+  /* stage 2/3: incoming call */
+  #s2,#s3{background:linear-gradient(180deg,#3a3f4a 0%,#23262e 55%,#14161b 100%)}
+  .call-top{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;width:100%}
+  .avatar{width:118px;height:118px;border-radius:50%;display:grid;place-items:center;
+    font-size:52px;font-weight:800;color:#fff;background:linear-gradient(160deg,#8e9eab,#5d6d7e);
+    box-shadow:0 18px 40px rgba(0,0,0,.5)}
+  .avatar.ringing{animation:ringPulse 1.2s ease-in-out infinite}
+  @keyframes ringPulse{0%,100%{transform:scale(1)}50%{transform:scale(1.06)}}
+  .caller{margin-top:24px;font-size:38px;font-weight:700;letter-spacing:.06em}
+  .call-sub{margin-top:8px;font-size:16px;color:rgba(255,255,255,.72);letter-spacing:.06em}
+  .call-sub .again{color:#ffb340;font-weight:700}
+  .transcript{margin-top:26px;width:min(88vw,360px);min-height:128px;background:rgba(255,255,255,.09);
+    border:1px solid rgba(255,255,255,.16);border-radius:18px;padding:16px 18px;font-size:16.5px;line-height:1.75}
+  .transcript .who{font-size:12px;color:rgba(255,255,255,.55);letter-spacing:.18em;margin-bottom:6px}
+  .transcript .line{opacity:0;transform:translateY(6px);transition:.45s}
+  .transcript .line.on{opacity:1;transform:none}
+  .wave{display:flex;gap:4px;align-items:flex-end;height:26px;margin-top:16px}
+  .wave i{width:4px;border-radius:3px;background:#30d158;animation:wv .9s ease-in-out infinite}
+  @keyframes wv{0%,100%{height:7px}50%{height:24px}}
+  .call-actions{width:100%;display:flex;justify-content:space-around;align-items:flex-start;padding-bottom:26px}
+  .call-btn{display:flex;flex-direction:column;align-items:center;gap:9px;background:none;border:none;cursor:pointer;
+    color:#fff;font-family:inherit;font-size:14px;transition:transform .15s}
+  .call-btn .circle{width:72px;height:72px;border-radius:50%;display:grid;place-items:center;font-size:31px;
+    box-shadow:0 14px 30px rgba(0,0,0,.45)}
+  .call-btn:active{transform:scale(.93)}
+  .decline .circle{background:#ff3b30;transform:rotate(135deg)}
+  .accept .circle{background:#30d158;animation:acceptBob 1s ease-in-out infinite}
+  @keyframes acceptBob{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}
+  .hangup .circle{background:#ff3b30;transform:rotate(135deg)}
+  .mini-row{width:100%;display:flex;justify-content:space-around;margin-bottom:30px}
+  .mini{display:flex;flex-direction:column;align-items:center;gap:7px;background:none;border:none;cursor:pointer;
+    color:rgba(255,255,255,.85);font-family:inherit;font-size:12.5px}
+  .mini .circle{width:56px;height:56px;border-radius:50%;display:grid;place-items:center;font-size:23px;
+    background:rgba(255,255,255,.16)}
+  .mini.on .circle{background:#fff;color:#14161b}
+
+  /* stage 4: reveal */
+  #s4{background:radial-gradient(120% 90% at 50% 0%,#7b2ff7 0%,#4a148c 48%,#22064a 100%);justify-content:center}
+  .reveal-card{width:min(88vw,356px);background:linear-gradient(175deg,#fff8e6,#ffe9bd);color:#3d1a5c;border-radius:24px;
+    padding:28px 24px 22px;text-align:center;box-shadow:0 26px 55px rgba(0,0,0,.5),inset 0 0 0 2px #f3c94f;
+    animation:pop .55s cubic-bezier(.2,1.6,.4,1)}
+  @keyframes pop{0%{transform:scale(.6) rotate(-4deg);opacity:0}100%{transform:scale(1) rotate(0);opacity:1}}
+  .reveal-card .emoji{font-size:58px}
+  .reveal-card h2{margin-top:10px;font-size:30px;font-weight:900;color:#4a148c}
+  .reveal-card p{margin-top:12px;font-size:15px;line-height:1.75;color:#5c3a7a}
+  .reveal-card p b{color:#b80f0f}
+  .actions{margin-top:18px;width:min(88vw,356px);display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .actions .btn{padding:15px 0;font-size:16px}
+  .btn-gold{color:#4a148c;background:linear-gradient(180deg,#ffe98a,#ffc61a);box-shadow:0 10px 24px rgba(0,0,0,.3)}
+  .btn-purple{color:#fff;background:linear-gradient(180deg,#9b4dff,#6a1fd0);box-shadow:0 10px 24px rgba(0,0,0,.35)}
+  .toast{position:fixed;left:50%;bottom:calc(env(safe-area-inset-bottom) + 26px);transform:translate(-50%,20px);z-index:60;
+    background:rgba(16,6,32,.94);color:#ffe9a8;font-size:14px;padding:11px 20px;border-radius:99px;opacity:0;
+    pointer-events:none;transition:.3s;white-space:nowrap}
+  .toast.show{opacity:1;transform:translate(-50%,0)}
+</style>
+</head>
+<body>
+
+<!-- stage 1: gift bait -->
+<section class="stage" id="s1">
+  <div class="badge">2027 · 跨 年 惊 喜</div>
+  <h1>惊喜礼盒</h1>
+  <div class="sub">限 时 领 取 · 人 人 有 份</div>
+  <div class="gift-wrap">
+    <div class="gift" id="gift">🎁</div>
+    <div class="loading" id="loadText">礼盒已为你预留</div>
+    <div class="bar hidden" id="barWrap"><i id="barFill"></i></div>
+    <button class="btn btn-main" id="openBtn">拆开礼盒</button>
+  </div>
+  <div class="foot">纯整活 · 拆开有惊喜，胆小慎入</div>
+</section>
+
+<!-- stage 2: incoming call -->
+<section class="stage hidden" id="s2">
+  <div class="call-top">
+    <div class="avatar ringing">辅</div>
+    <div class="caller">辅导员</div>
+    <div class="call-sub" id="callSub">手机</div>
+  </div>
+  <div class="call-actions">
+    <button class="call-btn decline" id="declineBtn"><span class="circle">📞</span>拒绝</button>
+    <button class="call-btn accept" id="acceptBtn"><span class="circle">📞</span>接听</button>
+  </div>
+</section>
+
+<!-- stage 3: in call -->
+<section class="stage hidden" id="s3">
+  <div class="call-top">
+    <div class="avatar">辅</div>
+    <div class="caller">辅导员</div>
+    <div class="call-sub" id="callTimer">00:00</div>
+    <div class="wave"><i></i><i style="animation-delay:.15s"></i><i style="animation-delay:.3s"></i><i style="animation-delay:.45s"></i><i style="animation-delay:.6s"></i><i style="animation-delay:.3s"></i><i style="animation-delay:.15s"></i></div>
+    <div class="transcript">
+      <div class="who">辅导员</div>
+      <div id="lines"></div>
+    </div>
+  </div>
+  <div class="mini-row">
+    <button class="mini" id="muteBtn"><span class="circle">🔇</span>静音</button>
+    <button class="mini" id="speakerBtn"><span class="circle">🔊</span>免提</button>
+    <button class="mini" id="keypadBtn"><span class="circle">⌨️</span>键盘</button>
+  </div>
+  <div class="call-actions" style="justify-content:center">
+    <button class="call-btn hangup" id="hangupBtn"><span class="circle">📞</span>挂断</button>
+  </div>
+</section>
+
+<!-- stage 4: reveal -->
+<section class="stage hidden" id="s4">
+  <div class="reveal-card">
+    <div class="emoji">😈</div>
+    <h2>被吓到了吧？</h2>
+    <p>没有辅导员，也没有电话。<br>礼盒里装的就是这一通<b>惊吓来电</b>。<br>新年快乐，复习去吧，别真等辅导员打来。</p>
+  </div>
+  <div class="actions">
+    <button class="btn btn-gold" id="againBtn">再吓一次</button>
+    <button class="btn btn-purple" id="shareBtn">坑室友一下</button>
+  </div>
+</section>
+
+<div class="toast" id="toast"></div>
+
+<script>
+(function(){
+  "use strict";
+  var $=function(id){return document.getElementById(id)};
+  for(var i=0;i<24;i++){var s=document.createElement("div");s.className="spark";
+    var z=6+Math.random()*20;s.style.cssText="left:"+(Math.random()*100)+"%;top:"+(Math.random()*100)+"%;width:"+z+"px;height:"+z+"px;animation-delay:"+(Math.random()*2.6)+"s";
+    $("s1").appendChild(s);}
+
+  function show(id){["s1","s2","s3","s4"].forEach(function(x){$(x).classList.toggle("hidden",x!==id)});}
+  function toast(msg){var t=$("toast");t.textContent=msg;t.classList.add("show");
+    clearTimeout(t._h);t._h=setTimeout(function(){t.classList.remove("show")},2200);}
+
+  /* ringtone via WebAudio (starts after user tap, so autoplay-safe) */
+  var audioCtx=null,ringTimer=null,vibTimer=null;
+  function ringOnce(){
+    if(!audioCtx)return;
+    var t=audioCtx.currentTime;
+    [0,0.45].forEach(function(off){
+      var o=audioCtx.createOscillator(),g=audioCtx.createGain();
+      o.type="sine";o.frequency.value=1046;
+      g.gain.setValueAtTime(0,t+off);
+      g.gain.linearRampToValueAtTime(0.12,t+off+0.03);
+      g.gain.setValueAtTime(0.12,t+off+0.32);
+      g.gain.linearRampToValueAtTime(0,t+off+0.38);
+      o.connect(g);g.connect(audioCtx.destination);
+      o.start(t+off);o.stop(t+off+0.42);
+    });
+  }
+  function startRinging(){
+    try{
+      if(!audioCtx)audioCtx=new (window.AudioContext||window.webkitAudioContext)();
+      if(audioCtx.state==="suspended")audioCtx.resume();
+    }catch(e){}
+    ringOnce();ringTimer=setInterval(ringOnce,1800);
+    if(navigator.vibrate){navigator.vibrate([400,200,400]);vibTimer=setInterval(function(){navigator.vibrate([400,200,400])},1800);}
+  }
+  function stopRinging(){
+    clearInterval(ringTimer);clearInterval(vibTimer);
+    if(navigator.vibrate)navigator.vibrate(0);
+  }
+
+  /* stage 1 -> call */
+  var opening=false;
+  function openGift(){
+    if(opening)return;opening=true;
+    $("openBtn").classList.add("hidden");
+    $("barWrap").classList.remove("hidden");
+    $("gift").classList.add("shake");
+    var steps=["正在拆开礼盒…","正在取出惊喜…","惊喜马上送达…"],k=0;
+    (function next(){
+      if(k>=steps.length){
+        $("gift").classList.remove("shake");
+        show("s2");startRinging();return;
+      }
+      $("loadText").textContent=steps[k];
+      $("barFill").style.width=((k+1)/steps.length*100)+"%";
+      k++;setTimeout(next,750);
+    })();
+  }
+  $("openBtn").addEventListener("click",openGift);
+  $("gift").addEventListener("click",openGift);
+
+  /* decline: calls back, button shrinks */
+  var declines=0;
+  $("declineBtn").addEventListener("click",function(){
+    declines++;stopRinging();
+    if(declines>=3){toast("躲不掉的，接吧 😈");startRinging();return;}
+    $("callSub").innerHTML="手机 · <span class='again'>第 "+(declines+1)+" 次来电</span>";
+    $("declineBtn").style.transform="scale("+Math.max(.62,1-declines*.18)+")";
+    $("declineBtn").style.opacity=Math.max(.45,1-declines*.25);
+    show("s1");
+    $("loadText").textContent="礼盒好像自己动了…";
+    setTimeout(function(){show("s2");startRinging();
+      if(navigator.vibrate)navigator.vibrate([200,100,400]);},1100);
+  });
+
+  /* accept: transcript call */
+  var script=[
+    "喂？听得到吗？",
+    "你最近复习得怎么样了？",
+    "我听说你天天在宿舍打游戏啊？",
+    "……",
+    "开玩笑的。新年快乐！🎉",
+    "趁现在赶紧复习，别真等我给你打电话。"
+  ],callSec=0,timerInt=null,lineTimers=[];
+  $("acceptBtn").addEventListener("click",function(){
+    stopRinging();show("s3");
+    callSec=0;$("callTimer").textContent="00:00";
+    timerInt=setInterval(function(){callSec++;
+      $("callTimer").textContent=("0"+Math.floor(callSec/60)).slice(-2)+":"+("0"+(callSec%60)).slice(-2);},1000);
+    var box=$("lines");box.innerHTML="";
+    script.forEach(function(text,idx){
+      var div=document.createElement("div");div.className="line";div.textContent=text;box.appendChild(div);
+      lineTimers.push(setTimeout(function(){
+        box.querySelectorAll(".line").forEach(function(l){l.classList.remove("on")});
+        div.classList.add("on");
+        if(idx===2&&navigator.vibrate)navigator.vibrate(150);
+        if(idx===script.length-1)setTimeout(endCall,2600);
+      },900+idx*2100));
+    });
+  });
+  function endCall(){
+    clearInterval(timerInt);lineTimers.forEach(clearTimeout);stopRinging();
+    show("s4");
+  }
+  $("hangupBtn").addEventListener("click",endCall);
+  ["muteBtn","speakerBtn"].forEach(function(id){
+    $(id).addEventListener("click",function(){this.classList.toggle("on")});
+  });
+  $("keypadBtn").addEventListener("click",function(){toast("通话中别乱按 😈")});
+
+  $("againBtn").addEventListener("click",function(){
+    declines=0;
+    $("declineBtn").style.transform="";$("declineBtn").style.opacity="";
+    $("callSub").textContent="手机";
+    show("s2");startRinging();
+  });
+  $("shareBtn").addEventListener("click",function(){
+    var text="跨年惊喜礼盒我拆完了，里面的东西绝了，你也拆拆 👉 "+location.href;
+    if(navigator.share){navigator.share({title:"跨年惊喜礼盒",text:text,url:location.href}).catch(function(){});}
+    else if(navigator.clipboard){navigator.clipboard.writeText(text).then(function(){toast("文案已复制，去坑室友吧 😈")});}
+    else toast("长按复制链接发给室友吧");
+  });
+})();
+</script>
+</body>
+</html>
