@@ -3,106 +3,157 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
-<title>期末重点资料包 · 扫码自取</title>
+<title>期末重点资料包 · 文件分享</title>
 <meta name="description" content="高数、计导、英语重点已整理打包，点击下载。">
 <meta property="og:title" content="期末重点资料包">
 <meta property="og:description" content="重点都整理好了，扫码自取，过期删除。">
 <style>
   *{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
   html,body{height:100%}
-  body{font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;
-    overflow:hidden;height:100dvh;background:#eef2f8;color:#1c2b45}
-  .stage{height:100dvh;max-width:480px;margin:0 auto;display:flex;flex-direction:column;position:relative;
-    padding:calc(env(safe-area-inset-top) + 18px) 20px calc(env(safe-area-inset-bottom) + 16px)}
+  body{font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Helvetica Neue","Microsoft YaHei",sans-serif;
+    overflow:hidden;height:100dvh;background:#f5f6f8;color:#1c2b45}
+  .stage{height:100dvh;max-width:480px;margin:0 auto;display:flex;flex-direction:column;position:relative}
   .hidden{display:none!important}
-  body.glitch{animation:glitch .12s linear 6}
-  @keyframes glitch{0%{transform:translate(3px,-2px)}25%{transform:translate(-4px,2px);filter:hue-rotate(90deg)}
-    50%{transform:translate(2px,3px);filter:invert(.85)}75%{transform:translate(-3px,-3px)}100%{transform:none;filter:none}}
+  body.glitch{animation:glitch .1s linear 7}
+  @keyframes glitch{0%{transform:translate(3px,-2px)}25%{transform:translate(-4px,2px);filter:hue-rotate(80deg)}
+    50%{transform:translate(2px,3px);filter:invert(.8)}75%{transform:translate(-3px,-3px)}100%{transform:none;filter:none}}
+  .statusbar{display:flex;justify-content:space-between;align-items:center;font-size:15px;font-weight:600;
+    padding:calc(env(safe-area-inset-top) + 8px) 26px 6px}
+  .statusbar .right{display:flex;align-items:center;gap:6px}
+  .signal{display:flex;align-items:flex-end;gap:1.5px}
+  .signal i{width:3px;border-radius:1px;background:currentColor}
+  .battery{width:25px;height:12px;border:1.5px solid currentColor;border-radius:3.5px;position:relative;opacity:.95}
+  .battery::after{content:"";position:absolute;right:-4.5px;top:3px;width:2.5px;height:5px;border-radius:1px;background:currentColor}
+  .battery i{position:absolute;left:1.5px;top:1.5px;bottom:1.5px;width:68%;border-radius:1.5px;background:currentColor}
 
-  /* stage 1: download bait */
-  #s1{justify-content:center}
-  .dl-card{background:#fff;border-radius:20px;box-shadow:0 18px 44px rgba(13,43,99,.16);padding:26px 22px}
-  .dl-head{display:flex;align-items:center;gap:14px}
-  .folder{width:58px;height:58px;flex:none;border-radius:16px;display:grid;place-items:center;font-size:30px;
-    background:linear-gradient(160deg,#ffd76a,#ff9d00)}
-  .dl-head h1{font-size:23px;font-weight:900;color:#0d2f6e;line-height:1.3}
-  .dl-head .meta{font-size:12.5px;color:#8494ad;margin-top:4px}
-  .files{margin-top:20px;border-top:1px dashed #dde6f2}
-  .file{display:flex;align-items:center;gap:11px;padding:12px 2px;border-bottom:1px dashed #e1e9f4;font-size:14.5px}
-  .file .fi{width:34px;height:34px;flex:none;border-radius:9px;display:grid;place-items:center;font-size:17px;background:#f2f6fd}
-  .file .size{margin-left:auto;font-size:12px;color:#98a6bc}
-  .btn{border:none;cursor:pointer;font-family:inherit;font-weight:900;border-radius:14px;transition:transform .12s;width:100%}
+  /* stage 1: netdisk share bait */
+  #s1{background:#fff}
+  .pan-head{display:flex;align-items:center;gap:10px;padding:calc(env(safe-area-inset-top) + 14px) 18px 12px;
+    border-bottom:1px solid #eef0f3}
+  .pan-logo{width:34px;height:34px;border-radius:9px;background:linear-gradient(160deg,#3d8bff,#1668e3);
+    display:grid;place-items:center;color:#fff;font-size:17px;font-weight:800}
+  .pan-head .t{font-size:16.5px;font-weight:700;color:#1a1a1a}
+  .pan-head .s{font-size:12px;color:#9aa3b2;margin-top:1px}
+  .pan-body{flex:1;padding:20px 18px;display:flex;flex-direction:column}
+  .share-user{display:flex;align-items:center;gap:11px}
+  .share-user .av{width:42px;height:42px;border-radius:50%;background:linear-gradient(160deg,#ffb35c,#ff7a45);
+    display:grid;place-items:center;color:#fff;font-weight:800;font-size:16px}
+  .share-user .n{font-size:15px;font-weight:600;color:#1a1a1a}
+  .share-user .d{font-size:12px;color:#9aa3b2;margin-top:2px}
+  .folder-name{margin-top:22px;font-size:21px;font-weight:800;color:#14181f;line-height:1.35}
+  .folder-meta{margin-top:6px;font-size:13px;color:#9aa3b2}
+  .files{margin-top:18px;border-top:1px solid #f0f2f5}
+  .file{display:flex;align-items:center;gap:12px;padding:14px 2px;border-bottom:1px solid #f0f2f5}
+  .file .fi{width:40px;height:40px;flex:none;border-radius:9px;background:#fdecec;color:#e5484d;
+    display:grid;place-items:center;font-size:11px;font-weight:900;letter-spacing:.02em}
+  .file .fn{font-size:14.5px;color:#242a33;line-height:1.4}
+  .file .fs{font-size:12px;color:#9aa3b2;margin-top:2px}
+  .pan-actions{margin-top:auto;display:grid;grid-template-columns:1fr 1.4fr;gap:12px;padding-bottom:calc(env(safe-area-inset-bottom) + 8px)}
+  .btn{border:none;cursor:pointer;font-family:inherit;font-weight:700;border-radius:999px;transition:transform .12s}
   .btn:active{transform:scale(.97)}
-  .btn-main{margin-top:22px;padding:16px 0;font-size:19px;letter-spacing:.14em;color:#fff;
-    background:linear-gradient(180deg,#1a6ae0,#0d4cb0);box-shadow:0 12px 26px rgba(18,86,196,.4)}
-  .bar{height:10px;border-radius:99px;background:#e3ebf7;margin-top:20px;overflow:hidden}
-  .bar i{display:block;height:100%;width:0;border-radius:99px;background:linear-gradient(90deg,#1a6ae0,#12b76a);transition:width .35s ease}
-  .dl-note{margin-top:14px;text-align:center;font-size:12.5px;color:#98a6bc;min-height:18px}
-  .foot{margin-top:16px;text-align:center;font-size:11px;color:#a5b2c6}
+  .btn-plain{padding:15px 0;font-size:16px;color:#1668e3;background:#eaf2ff}
+  .btn-main{padding:15px 0;font-size:16px;color:#fff;background:linear-gradient(180deg,#2f7df6,#1668e3);
+    box-shadow:0 10px 24px rgba(22,104,227,.35)}
+  .bar{height:8px;border-radius:99px;background:#e8edf5;margin-top:18px;overflow:hidden}
+  .bar i{display:block;height:100%;width:0;border-radius:99px;background:#1668e3;transition:width .35s ease}
+  .dl-note{margin-top:12px;text-align:center;font-size:13px;color:#9aa3b2;min-height:18px}
 
-  /* phone desktop / wechat shared */
-  .statusbar{display:flex;justify-content:space-between;align-items:center;font-size:14px;font-weight:700;padding:2px 6px 12px}
-  #s2{background:linear-gradient(165deg,#2b5876 0%,#4e4376 55%,#8e2a5c 100%);color:#fff}
-  .apps{flex:1;display:grid;grid-template-columns:repeat(4,1fr);gap:22px 10px;align-content:start;padding-top:26px}
-  .app{display:flex;flex-direction:column;align-items:center;gap:7px;font-size:12px;color:#fff;text-shadow:0 1px 6px rgba(0,0,0,.5)}
-  .app .icon{width:60px;height:60px;border-radius:15px;display:grid;place-items:center;font-size:30px;position:relative;
-    box-shadow:0 8px 18px rgba(0,0,0,.3);transition:transform .15s,filter .15s}
-  .app .badge{position:absolute;top:-6px;right:-6px;min-width:20px;height:20px;padding:0 5px;border-radius:99px;
-    background:#ff3b30;color:#fff;font-size:11.5px;font-weight:800;display:grid;place-items:center;border:2px solid rgba(255,255,255,.85)}
-  .app.pressed .icon{transform:scale(.82);filter:brightness(.75)}
-  .dock{margin-top:auto;background:rgba(255,255,255,.22);backdrop-filter:blur(14px);border-radius:26px;
-    padding:14px 10px;display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+  /* stage 2: iOS desktop */
+  #s2{color:#fff;background:
+    radial-gradient(90% 55% at 85% 8%,rgba(255,138,101,.75) 0%,rgba(255,138,101,0) 60%),
+    radial-gradient(80% 50% at 8% 30%,rgba(64,156,255,.7) 0%,rgba(64,156,255,0) 60%),
+    radial-gradient(100% 70% at 50% 105%,rgba(150,60,180,.8) 0%,rgba(150,60,180,0) 65%),
+    linear-gradient(170deg,#1c3d6e 0%,#2a2a72 55%,#3d1d63 100%)}
+  .apps{flex:1;display:grid;grid-template-columns:repeat(4,1fr);gap:26px 8px;align-content:start;padding:30px 22px 0}
+  .app{display:flex;flex-direction:column;align-items:center;gap:6px;font-size:12px;color:#fff;
+    text-shadow:0 1px 8px rgba(0,0,0,.55)}
+  .app .icon{width:60px;height:60px;border-radius:14px;display:grid;place-items:center;position:relative;
+    box-shadow:0 6px 16px rgba(0,0,0,.28),inset 0 1px 0 rgba(255,255,255,.35);
+    transition:transform .16s,filter .16s;font-weight:800}
+  .app .badge{position:absolute;top:-7px;right:-7px;min-width:21px;height:21px;padding:0 6px;border-radius:99px;
+    background:#ff3b30;color:#fff;font-size:12px;font-weight:700;display:grid;place-items:center;
+    box-shadow:0 2px 8px rgba(0,0,0,.3)}
+  .app.pressed .icon{transform:scale(.8);filter:brightness(.72)}
+  .dock{margin:auto 14px calc(env(safe-area-inset-bottom) + 12px);background:rgba(255,255,255,.24);
+    backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);border-radius:28px;
+    padding:14px 8px;display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
   .dock .app{gap:0}
-  .cursor{position:fixed;z-index:80;width:34px;height:34px;border-radius:50%;pointer-events:none;
-    border:3px solid rgba(255,255,255,.95);background:rgba(255,255,255,.28);
-    box-shadow:0 4px 16px rgba(0,0,0,.45);transform:translate(-50%,-50%);
-    transition:left .85s cubic-bezier(.4,.1,.3,1),top .85s cubic-bezier(.4,.1,.3,1),opacity .3s;opacity:0}
-  .cursor.tap{animation:tap .35s ease}
-  @keyframes tap{0%{box-shadow:0 0 0 0 rgba(255,255,255,.7)}100%{box-shadow:0 0 0 26px rgba(255,255,255,0)}}
+  .homebar{width:134px;height:5px;border-radius:99px;background:rgba(255,255,255,.85);margin:0 auto 8px}
+  .zoom-overlay{position:fixed;inset:0;z-index:75;background:#07c160;opacity:0;pointer-events:none;
+    transition:opacity .38s ease}
+  .zoom-overlay.on{opacity:1}
 
   /* wechat */
-  #s3,#s4{background:#ededed;padding-left:0;padding-right:0}
-  .wx-head{background:#f7f7f7;border-bottom:1px solid #ddd;text-align:center;font-size:17px;font-weight:700;
-    padding:12px 0 11px;position:relative;color:#111}
-  .wx-head .back{position:absolute;left:16px;font-weight:400;color:#111}
-  .wx-head .dots{position:absolute;right:16px;color:#111}
-  .chat-row{display:flex;align-items:center;gap:13px;background:#fff;padding:14px 16px;border-bottom:1px solid #eee}
-  .chat-row.pressed{background:#d9d9d9}
-  .wx-avatar{width:50px;height:50px;flex:none;border-radius:7px;display:grid;place-items:center;
-    font-size:22px;font-weight:800;color:#fff;background:linear-gradient(160deg,#8e9eab,#5d6d7e);position:relative}
+  #s3,#s4{background:#ededed;color:#111}
+  #s3 .statusbar,#s4 .statusbar{background:#f7f7f7}
+  .wx-head{background:#f7f7f7;border-bottom:1px solid #e2e2e2;text-align:center;font-size:17px;font-weight:600;
+    padding:10px 0 11px;position:relative}
+  .wx-head .back{position:absolute;left:14px;font-size:22px;font-weight:400;line-height:1.1}
+  .wx-head .dots{position:absolute;right:16px;font-size:19px;letter-spacing:2px}
+  .wx-head .plus{position:absolute;right:16px;font-size:23px;font-weight:300;line-height:1}
+  .searchbar{margin:10px 12px;background:#fff;border-radius:8px;text-align:center;color:#9b9b9b;
+    font-size:14.5px;padding:8px 0}
+  .chat-row{display:flex;align-items:center;gap:12px;background:#fff;padding:12px 16px;border-bottom:1px solid #f0f0f0;
+    transition:background .15s}
+  .chat-row.pressed{background:#dcdcdc}
+  .wx-avatar{width:48px;height:48px;flex:none;border-radius:6px;display:grid;place-items:center;
+    font-size:20px;font-weight:700;color:#fff;position:relative}
   .wx-avatar .badge{position:absolute;top:-7px;right:-7px;min-width:19px;height:19px;padding:0 5px;border-radius:99px;
-    background:#fa5151;color:#fff;font-size:11px;font-weight:800;display:grid;place-items:center}
+    background:#fa5151;color:#fff;font-size:11px;font-weight:700;display:grid;place-items:center}
   .chat-row .who{font-size:16.5px;color:#111}
-  .chat-row .preview{font-size:13px;color:#999;margin-top:3px}
-  .chat-row .when{margin-left:auto;font-size:11.5px;color:#b2b2b2;align-self:flex-start}
-  .msgs{flex:1;padding:18px 14px;display:flex;flex-direction:column;gap:16px;overflow:hidden}
+  .chat-row .preview{font-size:13.5px;color:#9b9b9b;margin-top:3px}
+  .chat-row .when{margin-left:auto;font-size:11.5px;color:#b2b2b2;align-self:flex-start;padding-top:3px}
+  .tabbar{margin-top:auto;background:#f7f7f7;border-top:1px solid #e2e2e2;display:grid;grid-template-columns:repeat(4,1fr);
+    padding:8px 0 calc(env(safe-area-inset-bottom) + 6px)}
+  .tab{display:flex;flex-direction:column;align-items:center;gap:3px;font-size:10.5px;color:#111;position:relative}
+  .tab svg{width:26px;height:26px}
+  .tab.active{color:#07c160}
+  .tab .badge{position:absolute;top:-4px;left:calc(50% + 4px);min-width:17px;height:17px;padding:0 4px;border-radius:99px;
+    background:#fa5151;color:#fff;font-size:10.5px;font-weight:700;display:grid;place-items:center}
+  .msgs{flex:1;padding:16px 14px 8px;display:flex;flex-direction:column;gap:18px;overflow:hidden}
+  .time-divider{text-align:center;font-size:12px;color:#b2b2b2}
   .msg{display:flex;gap:10px;align-items:flex-start;animation:msgIn .3s ease}
   @keyframes msgIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
-  .msg .wx-avatar{width:40px;height:40px;font-size:17px}
+  .msg .wx-avatar{width:40px;height:40px;font-size:16px}
   .msg.me{flex-direction:row-reverse}
-  .msg.me .wx-avatar{background:linear-gradient(160deg,#ffd76a,#ff9d00)}
-  .bubble{max-width:72%;padding:11px 14px;border-radius:8px;font-size:16px;line-height:1.5;color:#111;background:#fff;
-    box-shadow:0 1px 3px rgba(0,0,0,.06)}
+  .bubble{max-width:70%;padding:10px 13px;border-radius:6px;font-size:16px;line-height:1.5;color:#111;background:#fff;position:relative}
+  .bubble::before{content:"";position:absolute;top:14px;left:-6px;border:6px solid transparent;border-right-color:#fff;border-left:0}
   .msg.me .bubble{background:#95ec69}
-  .typing{font-size:13px;color:#999;text-align:center}
-  .inputbar{display:flex;align-items:center;gap:10px;background:#f7f7f7;border-top:1px solid #ddd;
-    padding:10px 12px calc(env(safe-area-inset-bottom) + 10px)}
-  .inputbar .box{flex:1;background:#fff;border-radius:7px;min-height:40px;padding:9px 12px;font-size:16px;color:#111;
+  .msg.me .bubble::before{left:auto;right:-6px;border:6px solid transparent;border-left-color:#95ec69;border-right:0}
+  .recall-row{display:flex;justify-content:flex-end;align-items:center;gap:10px;margin-top:-8px}
+  .recall-tip{font-size:12px;color:#9b9b9b}
+  #recallBtn{border:none;cursor:pointer;font-family:inherit;font-size:13px;font-weight:700;color:#576b95;
+    background:#fff;border:1px solid #d9d9d9;padding:6px 14px;border-radius:999px;transition:transform .15s;position:relative}
+  .typing{font-size:13px;color:#9b9b9b;text-align:center}
+  .inputbar{display:flex;align-items:center;gap:10px;background:#f7f7f7;border-top:1px solid #e2e2e2;padding:9px 12px}
+  .inputbar .box{flex:1;background:#fff;border-radius:6px;min-height:39px;padding:8px 11px;font-size:16px;color:#111;
     display:flex;align-items:center}
-  .inputbar .send{background:#07c160;color:#fff;border:none;border-radius:7px;padding:10px 16px;
-    font-size:15px;font-weight:700;font-family:inherit}
-  .inputbar .ico{font-size:25px;color:#555}
-  #cancelBtn{position:absolute;z-index:70;border:none;cursor:pointer;font-family:inherit;font-weight:900;
-    background:#ff3b30;color:#fff;font-size:16px;padding:13px 22px;border-radius:999px;
-    box-shadow:0 14px 32px rgba(255,59,48,.5);transition:left .18s,top .18s;white-space:nowrap}
+  .inputbar .box .caret{width:2px;height:20px;background:#07c160;margin-left:1px;animation:caret 1s steps(1) infinite}
+  @keyframes caret{0%,55%{opacity:1}56%,100%{opacity:0}}
+  .inputbar .send{background:#07c160;color:#fff;border:none;border-radius:6px;padding:9px 15px;
+    font-size:15px;font-weight:600;font-family:inherit}
+  .inputbar .ico{color:#333;display:grid;place-items:center}
+  .keyboard{background:#d1d5db;padding:6px 4px calc(env(safe-area-inset-bottom) + 8px);transform:translateY(105%);
+    transition:transform .38s cubic-bezier(.3,.9,.3,1)}
+  .keyboard.up{transform:none}
+  .candidates{display:flex;gap:20px;align-items:center;padding:4px 16px 9px;font-size:17px;color:#111;min-height:38px}
+  .candidates .py{color:#07c160;font-weight:600}
+  .candidates .cand{color:#111}
+  .kb-row{display:flex;justify-content:center;gap:6px;margin-bottom:11px;padding:0 3px}
+  .key{flex:1;max-width:36px;height:44px;border-radius:6px;background:#fff;color:#111;font-size:17px;
+    display:grid;place-items:center;box-shadow:0 1px 0 rgba(0,0,0,.28);text-transform:uppercase}
+  .key.wide{max-width:none;flex:1.6;background:#adb5bd;font-size:14px;text-transform:none}
+  .key.space{max-width:none;flex:4.4;font-size:14px;text-transform:none}
+  .key.hit{background:#9aa3ad}
 
   /* reveal */
-  #s5{background:radial-gradient(120% 90% at 50% 0%,#2b5876 0%,#4e4376 55%,#22064a 100%);justify-content:center;align-items:center}
+  #s5{background:radial-gradient(120% 90% at 50% 0%,#2b5876 0%,#4e4376 55%,#22064a 100%);
+    justify-content:center;align-items:center;padding:20px}
   .reveal-card{width:min(88vw,356px);background:linear-gradient(175deg,#fff8e6,#ffe9bd);color:#3d1a5c;border-radius:24px;
     padding:28px 24px 22px;text-align:center;box-shadow:0 26px 55px rgba(0,0,0,.5),inset 0 0 0 2px #f3c94f;
     animation:pop .55s cubic-bezier(.2,1.6,.4,1)}
   @keyframes pop{0%{transform:scale(.6) rotate(-4deg);opacity:0}100%{transform:scale(1) rotate(0);opacity:1}}
-  .reveal-card .emoji{font-size:58px}
+  .reveal-card .emoji{font-size:56px}
   .reveal-card h2{margin-top:10px;font-size:29px;font-weight:900;color:#4a148c}
   .reveal-card p{margin-top:12px;font-size:15px;line-height:1.75;color:#5c3a7a}
   .reveal-card p b{color:#b80f0f}
@@ -118,52 +169,82 @@
 </head>
 <body>
 
-<!-- stage 1: study-pack download bait -->
+<!-- stage 1: netdisk share bait -->
 <section class="stage" id="s1">
-  <div class="dl-card">
-    <div class="dl-head">
-      <div class="folder">📚</div>
-      <div>
-        <h1>期末重点资料包</h1>
-        <div class="meta">3 个文件 · 共 48.6 MB · 今天更新</div>
-      </div>
-    </div>
-    <div class="files">
-      <div class="file"><span class="fi">📐</span>高等数学 · 重点题型整理.pdf<span class="size">21.3 MB</span></div>
-      <div class="file"><span class="fi">💻</span>计算机导论 · 必背知识点.pdf<span class="size">16.8 MB</span></div>
-      <div class="file"><span class="fi">🔤</span>大学英语 · 高频词汇表.pdf<span class="size">10.5 MB</span></div>
-    </div>
-    <button class="btn btn-main" id="dlBtn">立即下载</button>
-    <div class="bar hidden" id="barWrap"><i id="barFill"></i></div>
-    <div class="dl-note" id="dlNote">重点都整理好了，自取，过期删除</div>
+  <div class="pan-head">
+    <div class="pan-logo">盘</div>
+    <div><div class="t">文件分享</div><div class="s">好友给你分享了文件</div></div>
   </div>
-  <div class="foot">文件由同学整理分享 · 请勿外传</div>
+  <div class="pan-body">
+    <div class="share-user">
+      <div class="av">同</div>
+      <div><div class="n">同学</div><div class="d">今天 <span class="clock">17:28</span> 分享</div></div>
+    </div>
+    <div class="folder-name">期末重点资料包</div>
+    <div class="folder-meta">3 个文件 · 48.6 MB · 7 天后过期</div>
+    <div class="files">
+      <div class="file"><span class="fi">PDF</span><div><div class="fn">高等数学 · 重点题型整理.pdf</div><div class="fs">21.3 MB</div></div></div>
+      <div class="file"><span class="fi">PDF</span><div><div class="fn">计算机导论 · 必背知识点.pdf</div><div class="fs">16.8 MB</div></div></div>
+      <div class="file"><span class="fi">PDF</span><div><div class="fn">大学英语 · 高频词汇表.pdf</div><div class="fs">10.5 MB</div></div></div>
+    </div>
+    <div class="bar hidden" id="barWrap"><i id="barFill"></i></div>
+    <div class="dl-note" id="dlNote"></div>
+    <div class="pan-actions" id="panActions">
+      <button class="btn btn-plain" id="saveBtn">保存到网盘</button>
+      <button class="btn btn-main" id="dlBtn">下载</button>
+    </div>
+  </div>
 </section>
 
-<!-- stage 2: phone desktop -->
+<!-- stage 2: iOS desktop -->
 <section class="stage hidden" id="s2">
-  <div class="statusbar"><span class="clock">17:28</span><span>5G&nbsp;&nbsp;🔋</span></div>
+  <div class="statusbar"><span class="clock">17:28</span>
+    <span class="right"><span class="signal"><i style="height:5px"></i><i style="height:7px"></i><i style="height:9px"></i><i style="height:11px"></i></span>
+    <svg width="17" height="12" viewBox="0 0 17 12" fill="currentColor"><path d="M8.5 10.6 1.2 3.9a10.4 10.4 0 0 1 14.6 0Z" opacity=".95"/><circle cx="8.5" cy="10.8" r="1.1"/></svg>
+    <span class="battery"><i></i></span></span>
+  </div>
   <div class="apps" id="apps"></div>
   <div class="dock" id="dock"></div>
+  <div class="homebar"></div>
 </section>
 
 <!-- stage 3: wechat list -->
 <section class="stage hidden" id="s3">
-  <div class="wx-head">微信</div>
+  <div class="statusbar"><span class="clock">17:28</span>
+    <span class="right"><span class="signal"><i style="height:5px"></i><i style="height:7px"></i><i style="height:9px"></i><i style="height:11px"></i></span>
+    <span class="battery"><i></i></span></span>
+  </div>
+  <div class="wx-head">微信(3)<span class="plus">⊕</span></div>
+  <div class="searchbar">搜索</div>
   <div id="chatList"></div>
+  <div class="tabbar">
+    <div class="tab active"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 3C6.5 3 2 6.9 2 11.7c0 2.7 1.5 5.1 3.8 6.6L5 21.5l3.6-1.9c1 .3 2.2.5 3.4.5 5.5 0 10-3.9 10-8.7S17.5 3 12 3Z"/></svg>微信<span class="badge">3</span></div>
+    <div class="tab"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 12a4.5 4.5 0 1 0 0-9 4.5 4.5 0 0 0 0 9Zm0 2c-4.4 0-8 2.2-8 5v1h16v-1c0-2.8-3.6-5-8-5Z"/></svg>通讯录</div>
+    <div class="tab"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20Zm3.7 6.3-1.9 5.5-5.5 1.9 1.9-5.5Z"/></svg>发现</div>
+    <div class="tab"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 12a4.5 4.5 0 1 0 0-9 4.5 4.5 0 0 0 0 9Zm0 2c-4.4 0-8 2.2-8 5v1h16v-1c0-2.8-3.6-5-8-5Z"/></svg>我</div>
+  </div>
 </section>
 
 <!-- stage 4: chat with counselor -->
 <section class="stage hidden" id="s4">
+  <div class="statusbar"><span class="clock">17:28</span>
+    <span class="right"><span class="signal"><i style="height:5px"></i><i style="height:7px"></i><i style="height:9px"></i><i style="height:11px"></i></span>
+    <span class="battery"><i></i></span></span>
+  </div>
   <div class="wx-head"><span class="back">‹</span>辅导员<span class="dots">···</span></div>
-  <div class="msgs" id="msgs"></div>
+  <div class="msgs" id="msgs">
+    <div class="time-divider">今天 <span class="clock">17:28</span></div>
+  </div>
   <div class="inputbar">
-    <span class="ico">🎤</span>
-    <div class="box" id="inputBox"></div>
-    <span class="ico">😊</span>
+    <span class="ico"><svg width="27" height="27" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="12" r="9"/><path d="M12 7v6M9.5 10a2.5 2.5 0 0 0 5 0M12 16v2"/></svg></span>
+    <div class="box" id="inputBox"><span id="inputText"></span><span class="caret hidden" id="caret"></span></div>
+    <span class="ico"><svg width="27" height="27" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="12" r="9"/><circle cx="9" cy="10" r=".6" fill="currentColor"/><circle cx="15" cy="10" r=".6" fill="currentColor"/><path d="M8.5 14.5a5 5 0 0 0 7 0"/></svg></span>
     <button class="send" id="sendBtn">发送</button>
   </div>
-  <button id="cancelBtn" class="hidden">取消发送</button>
+  <div class="keyboard" id="keyboard">
+    <div class="candidates" id="candidates"></div>
+    <div id="kbRows"></div>
+  </div>
 </section>
 
 <!-- stage 5: reveal -->
@@ -179,7 +260,7 @@
   </div>
 </section>
 
-<div class="cursor" id="cursor"></div>
+<div class="zoom-overlay" id="zoomOverlay"></div>
 <div class="toast" id="toast"></div>
 
 <script>
@@ -193,20 +274,51 @@
   function clock(){var d=new Date();return ("0"+d.getHours()).slice(-2)+":"+("0"+d.getMinutes()).slice(-2);}
   document.querySelectorAll(".clock").forEach(function(el){el.textContent=clock()});
 
-  /* build desktop */
+  /* ---- app icons: drawn, not emoji ---- */
+  function iconSVG(kind){
+    var s={
+      wechat:'<svg width="40" height="40" viewBox="0 0 48 48" fill="#fff"><path d="M20 8C11.6 8 5 14 5 21.4c0 4.2 2.3 7.9 5.9 10.2L9.4 37l6-3.1c1.4.5 3 .8 4.6.8 8.4 0 15-6 15-13.3S28.4 8 20 8Z"/><path d="M35.6 17.6c.3 1.2.5 2.5.5 3.8 0 8.2-7.2 14.9-16.1 15.4 1.9 2.6 5.2 4.2 8.9 4.2 1.2 0 2.4-.2 3.5-.5l4.6 2.4-1.2-4.1c2.7-1.8 4.4-4.6 4.4-7.7 0-1.3-.3-2.6-.8-3.8-.9-3.4-2.2-6.2-3.8-9.7Z" opacity=".92"/><circle cx="15" cy="19" r="1.9" fill="#07c160"/><circle cx="25" cy="19" r="1.9" fill="#07c160"/></svg>',
+      alipay:'<span style="color:#fff;font-size:32px">支</span>',
+      photos:'<svg width="42" height="42" viewBox="0 0 48 48"><g opacity=".9"><ellipse cx="24" cy="13" rx="5" ry="9" fill="#f6c343"/><ellipse cx="24" cy="35" rx="5" ry="9" fill="#7ac74f"/><ellipse cx="13" cy="24" rx="9" ry="5" fill="#f28c28"/><ellipse cx="35" cy="24" rx="9" ry="5" fill="#4da3ff"/><ellipse cx="16.5" cy="16.5" rx="5" ry="8" fill="#e5484d" transform="rotate(-45 16.5 16.5)"/><ellipse cx="31.5" cy="31.5" rx="5" ry="8" fill="#9b4dff" transform="rotate(-45 31.5 31.5)"/><ellipse cx="31.5" cy="16.5" rx="8" ry="5" fill="#f28c28" transform="rotate(-45 31.5 16.5)"/><ellipse cx="16.5" cy="31.5" rx="8" ry="5" fill="#37b6a2" transform="rotate(-45 16.5 31.5)"/></g></svg>',
+      camera:'<svg width="44" height="44" viewBox="0 0 48 48"><rect x="5" y="15" width="38" height="24" rx="5" fill="#3a3a3c"/><rect x="17" y="10" width="14" height="7" rx="3" fill="#3a3a3c"/><circle cx="24" cy="27" r="8.5" fill="#1c1c1e"/><circle cx="24" cy="27" r="5" fill="#2e4a6b"/><circle cx="26.5" cy="24.5" r="1.8" fill="#9fd0ff"/></svg>',
+      game:'<span style="color:#fff;font-size:30px;text-shadow:0 2px 6px rgba(0,0,0,.35)">王</span>',
+      douyin:'<svg width="38" height="38" viewBox="0 0 48 48"><path d="M30 6v22.5a8.5 8.5 0 1 1-6-8.1V13a11 11 0 0 0 11 10.4V16A11 11 0 0 1 30 6Z" fill="#fff"/><path d="M30 6v22.5a8.5 8.5 0 1 1-6-8.1" fill="none" stroke="#25f4ee" stroke-width="2.4" opacity=".8"/></svg>',
+      taobao:'<span style="color:#fff;font-size:30px">淘</span>',
+      maps:'<svg width="44" height="44" viewBox="0 0 48 48"><path d="M8 10l10-3 12 3 10-3v31l-10 3-12-3-10 3Z" fill="#e8f6e9"/><path d="M18 7v31M30 10v31" stroke="#b7ddba" stroke-width="2.5"/><path d="M24 12c4.4 0 8 3.5 8 7.8 0 5.7-8 13.2-8 13.2S16 25.5 16 19.8C16 15.5 19.6 12 24 12Z" fill="#fa5151"/><circle cx="24" cy="19.8" r="3.2" fill="#fff"/></svg>',
+      settings:'<svg width="42" height="42" viewBox="0 0 48 48" fill="#55565c"><path d="M24 5l2.2 5.4 5.6-1.8 1 5.8 5.8 1-1.8 5.6L42 23l-5.4 2.2 1.8 5.6-5.8 1-1 5.8-5.6-1.8L24 41l-2.2-5.4-5.6 1.8-1-5.8-5.8-1 1.8-5.6L6 23l5.4-2.2-1.8-5.6 5.8-1 1-5.8 5.6 1.8Z" transform="translate(0 1)"/><circle cx="24" cy="24" r="6.5" fill="#d8dade"/></svg>',
+      clock:'<svg width="46" height="46" viewBox="0 0 48 48"><circle cx="24" cy="24" r="19" fill="#fff"/><path d="M24 13v11l8 5" stroke="#111" stroke-width="3.4" fill="none" stroke-linecap="round"/><path d="M24 9v3M24 36v3M9 24h3M36 24h3" stroke="#111" stroke-width="2.6" stroke-linecap="round"/></svg>',
+      weather:'<svg width="44" height="44" viewBox="0 0 48 48"><circle cx="18" cy="17" r="8" fill="#ffd60a"/><path d="M16 38h20a8 8 0 0 0 .8-15.9A12 12 0 0 0 14 26a7.5 7.5 0 0 0 2 12Z" fill="#fff"/></svg>',
+      notes:'<svg width="44" height="44" viewBox="0 0 48 48"><rect x="7" y="6" width="34" height="36" rx="4" fill="#fff"/><rect x="7" y="6" width="34" height="11" rx="4" fill="#ffd60a"/><path d="M13 25h22M13 32h22M13 39h14" stroke="#c9ccd4" stroke-width="2.6" stroke-linecap="round"/></svg>',
+      phone:'<svg width="36" height="36" viewBox="0 0 48 48" fill="#fff"><path d="M12 6h7l3 11-4.5 3.5a26 26 0 0 0 10 10L31 26l11 3v7a3 3 0 0 1-3.2 3C22.6 38.4 9.6 25.4 9 9.2A3 3 0 0 1 12 6Z"/></svg>',
+      safari:'<svg width="46" height="46" viewBox="0 0 48 48"><circle cx="24" cy="24" r="19" fill="#fff"/><path d="M33 15l-4.5 13.5L15 33l4.5-13.5Z" fill="#fa2d48"/><path d="M33 15l-4.5 13.5L24 24Z" fill="#d8dade"/></svg>',
+      mail:'<svg width="42" height="42" viewBox="0 0 48 48"><rect x="6" y="12" width="36" height="25" rx="4" fill="#fff"/><path d="M8 15l16 12 16-12" stroke="#0a84ff" stroke-width="3" fill="none"/></svg>',
+      music:'<svg width="38" height="38" viewBox="0 0 48 48" fill="#fff"><path d="M18 36V13l20-4v21.5a7 7 0 1 1-4-6.3V15.4l-12 2.4V36a7 7 0 1 1-4-6.3Z"/></svg>'
+    };
+    return s[kind]||"";
+  }
   var appDefs=[
-    ["💬","微信","linear-gradient(160deg,#2ee06f,#07c160)","3"],["💰","支付宝","linear-gradient(160deg,#4da3ff,#1677ff)"],
-    ["🖼️","相册","linear-gradient(160deg,#fff,#dfe6f2)"],["📷","相机","linear-gradient(160deg,#5a5a5e,#2c2c2e)"],
-    ["⚔️","王者荣耀","linear-gradient(160deg,#ffd76a,#ff7a00)"],["🎵","抖音","linear-gradient(160deg,#3a3a3c,#000)"],
-    ["🛒","淘宝","linear-gradient(160deg,#ff9a3d,#ff5000)"],["🗺️","地图","linear-gradient(160deg,#7ee2a8,#1db954)"],
-    ["⚙️","设置","linear-gradient(160deg,#c7c7cc,#8e8e93)"],["⏰","时钟","linear-gradient(160deg,#2c2c2e,#000)"],
-    ["🌤️","天气","linear-gradient(160deg,#5ac8fa,#0a84ff)"],["📝","备忘录","linear-gradient(160deg,#fff6c9,#ffd60a)"]
+    ["wechat","微信","linear-gradient(160deg,#2ee06f,#07c160)","3"],
+    ["alipay","支付宝","linear-gradient(160deg,#2f8bff,#1668e3)"],
+    ["photos","照片","linear-gradient(160deg,#ffffff,#eef0f4)"],
+    ["camera","相机","linear-gradient(160deg,#e8e8ec,#c9c9d1)"],
+    ["game","王者荣耀","linear-gradient(160deg,#3a2a6e,#14102e)"],
+    ["douyin","抖音","linear-gradient(160deg,#2c2c2e,#000)"],
+    ["taobao","淘宝","linear-gradient(160deg,#ff8a3d,#ff5000)"],
+    ["maps","地图","linear-gradient(160deg,#a8e063,#56ab2f)"],
+    ["settings","设置","linear-gradient(160deg,#e8e8ec,#c9c9d1)"],
+    ["clock","时钟","linear-gradient(160deg,#2c2c2e,#000)"],
+    ["weather","天气","linear-gradient(160deg,#3a7bd5,#00d2ff)"],
+    ["notes","备忘录","linear-gradient(160deg,#ffffff,#f2f2f5)"]
   ];
-  var dockDefs=[["📞","电话","linear-gradient(160deg,#5ee06f,#12b76a)"],["🧭","浏览器","linear-gradient(160deg,#5ac8fa,#0a84ff)"],
-    ["✉️","信息","linear-gradient(160deg,#7ee2a8,#07c160)"],["🎧","音乐","linear-gradient(160deg,#ff6482,#fa2d48)"]];
+  var dockDefs=[
+    ["phone","电话","linear-gradient(160deg,#5ee06f,#12b76a)"],
+    ["safari","浏览器","linear-gradient(160deg,#ffffff,#eef0f4)"],
+    ["mail","邮件","linear-gradient(160deg,#3a7bd5,#0a5cff)"],
+    ["music","音乐","linear-gradient(160deg,#fc5c7d,#fa2d48)"]
+  ];
   function appEl(def,withLabel){
     var d=document.createElement("div");d.className="app";d.dataset.name=def[1];
-    d.innerHTML='<div class="icon" style="background:'+def[2]+'">'+def[0]+
+    d.innerHTML='<div class="icon" style="background:'+def[2]+'">'+iconSVG(def[0])+
       (def[3]?'<span class="badge">'+def[3]+'</span>':'')+'</div>'+(withLabel?def[1]:'');
     return d;
   }
@@ -215,9 +327,9 @@
 
   /* wechat list */
   var chats=[
-    ["辅","辅导员","@所有人 期末复习提醒","17:02","linear-gradient(160deg,#8e9eab,#5d6d7e)","1"],
-    ["宿","宿舍群","今晚谁带饭？","16:47","linear-gradient(160deg,#ffd76a,#ff9d00)",""],
-    ["班","班级通知群","考试安排已发布","15:20","linear-gradient(160deg,#4da3ff,#1677ff)","2"],
+    ["辅","辅导员","@所有人 期末复习提醒","17:02","linear-gradient(160deg,#7d8fa3,#54687e)","1"],
+    ["宿","宿舍群","今晚谁带饭？","16:47","linear-gradient(160deg,#ffb35c,#ff7a45)",""],
+    ["班","班级通知群","考试安排已发布","15:20","linear-gradient(160deg,#4da3ff,#1668e3)","2"],
     ["妈","妈妈","天冷了多穿点","昨天","linear-gradient(160deg,#ff9ec6,#fa2d78)",""]
   ];
   chats.forEach(function(c){
@@ -229,26 +341,31 @@
     $("chatList").appendChild(row);
   });
 
-  /* ghost cursor */
-  var cursor=$("cursor");
-  function moveCursorTo(el){
-    var r=el.getBoundingClientRect();
-    cursor.style.opacity="1";
-    cursor.style.left=(r.left+r.width/2)+"px";
-    cursor.style.top=(r.top+r.height/2)+"px";
-    return sleep(900);
-  }
-  function tapCursor(){
-    cursor.classList.remove("tap");void cursor.offsetWidth;cursor.classList.add("tap");
-    if(navigator.vibrate)navigator.vibrate(40);
-    return sleep(380);
+  /* keyboard */
+  var kbRowsData=["qwertyuiop","asdfghjkl","zxcvbnm"];
+  kbRowsData.forEach(function(rowStr,ri){
+    var row=document.createElement("div");row.className="kb-row";
+    if(ri===2){var sh=document.createElement("div");sh.className="key wide";sh.textContent="⇧";row.appendChild(sh);}
+    rowStr.split("").forEach(function(ch){
+      var k=document.createElement("div");k.className="key";k.dataset.key=ch;k.textContent=ch;row.appendChild(k);
+    });
+    if(ri===2){var del=document.createElement("div");del.className="key wide";del.textContent="⌫";row.appendChild(del);}
+    $("kbRows").appendChild(row);
+  });
+  var lastRow=document.createElement("div");lastRow.className="kb-row";
+  lastRow.innerHTML='<div class="key wide">123</div><div class="key space">空格</div><div class="key wide">换行</div>';
+  $("kbRows").appendChild(lastRow);
+  function hitKey(ch){
+    var k=document.querySelector('.key[data-key="'+ch+'"]');
+    if(!k)return;
+    k.classList.add("hit");
+    setTimeout(function(){k.classList.remove("hit")},150);
   }
 
   var running=false;
   async function sequence(){
     if(running)return;running=true;
-    /* download bait */
-    $("dlBtn").classList.add("hidden");
+    $("panActions").classList.add("hidden");
     $("barWrap").classList.remove("hidden");
     var notes=["正在下载 高等数学 · 重点题型整理.pdf","正在下载 计算机导论 · 必背知识点.pdf","正在下载 大学英语 · 高频词汇表.pdf"];
     for(var i=0;i<notes.length;i++){
@@ -257,91 +374,95 @@
       await sleep(650);
     }
     $("dlNote").textContent="下载完成，正在打开…";
-    await sleep(700);
-    /* glitch into desktop */
+    await sleep(750);
     document.body.classList.add("glitch");
     await sleep(720);
     document.body.classList.remove("glitch");
     show("s2");
-    cursor.style.left="50%";cursor.style.top="88%";
-    await sleep(1100);
-    /* open wechat */
+    await sleep(1500);
+    /* wechat opens by itself */
     var wx=document.querySelector('.app[data-name="微信"]');
-    await moveCursorTo(wx);await tapCursor();
     wx.classList.add("pressed");
-    await sleep(420);
+    if(navigator.vibrate)navigator.vibrate(40);
+    await sleep(450);
+    $("zoomOverlay").classList.add("on");
+    await sleep(400);
     show("s3");
-    await sleep(1000);
-    /* open counselor chat */
+    $("zoomOverlay").classList.remove("on");
+    await sleep(1300);
     var row=document.querySelector('.chat-row[data-name="辅导员"]');
-    await moveCursorTo(row);await tapCursor();
     row.classList.add("pressed");
-    await sleep(420);
+    if(navigator.vibrate)navigator.vibrate(40);
+    await sleep(450);
     show("s4");
-    cursor.style.opacity="0";
-    await sleep(800);
-    /* auto-type message 1 with dodging cancel */
-    await typeAndSend("老师，我错了",true);
+    await sleep(700);
+    $("keyboard").classList.add("up");
+    $("caret").classList.remove("hidden");
     await sleep(650);
-    await typeAndSend("我期末一定好好复习，再也不打游戏了",false);
-    /* counselor typing + reply */
+    await typeAndSend("老师，我错了","laoshiwocuole",true);
+    await sleep(600);
+    await typeAndSend("我期末一定好好复习，再也不打游戏了","woqimoyidinghaohaofuxi",false);
     var typing=document.createElement("div");typing.className="typing";typing.textContent="辅导员正在输入…";
     $("msgs").appendChild(typing);
     await sleep(1900);
     typing.remove();
     addMsg(false,"？？？你被盗号了？");
     if(navigator.vibrate)navigator.vibrate([80,50,160]);
-    await sleep(2100);
+    await sleep(2200);
     show("s5");
     running=false;
   }
 
-  async function typeAndSend(text,withCancel){
-    var box=$("inputBox");box.textContent="";
-    for(var i=0;i<text.length;i++){
-      box.textContent=text.slice(0,i+1);
-      await sleep(150);
+  async function typeAndSend(text,pinyin,withRecall){
+    var box=$("inputText"),cand=$("candidates");
+    box.textContent="";
+    /* pinyin typing with candidate bar */
+    var per=Math.max(2,Math.floor(pinyin.length/text.length));
+    for(var i=0;i<pinyin.length;i++){
+      hitKey(pinyin[i]);
+      var done=Math.min(text.length,Math.floor((i+1)/per));
+      cand.innerHTML='<span class="py">'+pinyin.slice(0,i+1)+'</span><span class="cand">'+text.slice(0,Math.max(1,done))+'</span>';
+      if(done>0)box.textContent=text.slice(0,done);
+      await sleep(105);
     }
-    if(withCancel){
-      var btn=$("cancelBtn");
-      btn.classList.remove("hidden");
-      btn.textContent="取消发送（3）";
-      placeCancel();
-      for(var s=3;s>=1;s--){
-        btn.textContent="取消发送（"+s+"）";
-        await sleep(1000);
-      }
-      btn.classList.add("hidden");
-    }else{
-      await sleep(700);
-    }
+    box.textContent=text;
+    cand.innerHTML="";
+    await sleep(550);
     box.textContent="";
     addMsg(true,text);
     if(navigator.vibrate)navigator.vibrate(70);
+    if(withRecall){
+      var row=document.createElement("div");row.className="recall-row";
+      row.innerHTML='<span class="recall-tip">2 分钟内可撤回</span>';
+      var btn=document.createElement("button");btn.id="recallBtn";btn.textContent="撤回";
+      btn.addEventListener("pointerdown",function(e){
+        e.preventDefault();
+        btn.style.transform="translate("+(Math.random()*120-60)+"px,"+(Math.random()*36-18)+"px) scale(.85)";
+        toast("追不上 😈");
+      });
+      row.appendChild(btn);
+      $("msgs").appendChild(row);
+      await sleep(3200);
+      row.querySelector(".recall-tip").textContent="已超过撤回时间";
+      btn.remove();
+    }
   }
-  function placeCancel(){
-    var btn=$("cancelBtn");
-    btn.style.left=(12+Math.random()*46)+"%";
-    btn.style.top=(30+Math.random()*38)+"%";
-  }
-  $("cancelBtn").addEventListener("pointerdown",function(e){
-    e.preventDefault();placeCancel();
-    toast("追不上 😈");
-  });
-
   function addMsg(me,text){
     var m=document.createElement("div");m.className="msg"+(me?" me":"");
-    m.innerHTML='<div class="wx-avatar">'+(me?"我":"辅")+'</div><div class="bubble">'+text+'</div>';
+    m.innerHTML='<div class="wx-avatar" style="background:'+(me?"linear-gradient(160deg,#ffb35c,#ff7a45)":"linear-gradient(160deg,#7d8fa3,#54687e)")+'">'+(me?"我":"辅")+'</div><div class="bubble">'+text+'</div>';
     $("msgs").appendChild(m);
   }
 
   $("dlBtn").addEventListener("click",sequence);
+  $("saveBtn").addEventListener("click",sequence);
   $("againBtn").addEventListener("click",function(){
-    $("msgs").innerHTML="";$("inputBox").textContent="";
+    $("msgs").innerHTML='<div class="time-divider">今天 '+clock()+'</div>';
+    $("inputText").textContent="";$("candidates").innerHTML="";
+    $("keyboard").classList.remove("up");$("caret").classList.add("hidden");
     document.querySelectorAll(".pressed").forEach(function(el){el.classList.remove("pressed")});
-    $("dlBtn").classList.remove("hidden");
+    $("panActions").classList.remove("hidden");
     $("barWrap").classList.add("hidden");$("barFill").style.width="0";
-    $("dlNote").textContent="重点都整理好了，自取，过期删除";
+    $("dlNote").textContent="";
     show("s1");
   });
   $("shareBtn").addEventListener("click",function(){
