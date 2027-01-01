@@ -28,7 +28,7 @@
 
   /* stage 1: netdisk share bait */
   #s1{background:#fff}
-  .pan-head{display:flex;align-items:center;gap:10px;padding:calc(env(safe-area-inset-top) + 14px) 18px 12px;
+  .pan-head{display:flex;align-items:center;gap:10px;padding:10px 18px 12px;
     border-bottom:1px solid #eef0f3}
   .pan-logo{width:34px;height:34px;border-radius:9px;background:linear-gradient(160deg,#3d8bff,#1668e3);
     display:grid;place-items:center;color:#fff;font-size:17px;font-weight:800}
@@ -161,6 +161,15 @@
   .actions .btn{padding:15px 0;font-size:16px;border-radius:999px}
   .btn-gold{color:#4a148c;background:linear-gradient(180deg,#ffe98a,#ffc61a);box-shadow:0 10px 24px rgba(0,0,0,.3)}
   .btn-purple{color:#fff;background:linear-gradient(180deg,#9b4dff,#6a1fd0);box-shadow:0 10px 24px rgba(0,0,0,.35)}
+  .island{position:fixed;top:calc(env(safe-area-inset-top) + 9px);left:50%;transform:translateX(-50%);
+    width:112px;height:30px;border-radius:99px;background:#000;z-index:80;pointer-events:none}
+  .island::after{content:"";position:absolute;right:13px;top:50%;transform:translateY(-50%);
+    width:10px;height:10px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#2e4a6b,#05070c 70%)}
+  .blackout{position:fixed;inset:0;background:#000;z-index:78;opacity:0;pointer-events:none;transition:opacity .25s}
+  .blackout.on{opacity:1}
+  .home-indicator{width:134px;height:5px;border-radius:99px;background:#111;margin:5px auto 7px;opacity:.85}
+  .comp{text-decoration:underline;text-underline-offset:3px}
+  .candidates .cand:first-of-type{background:#e8e8ec;border-radius:6px;padding:2px 8px}
   .toast{position:fixed;left:50%;bottom:calc(env(safe-area-inset-bottom) + 26px);transform:translate(-50%,20px);z-index:90;
     background:rgba(16,6,32,.94);color:#ffe9a8;font-size:14px;padding:11px 20px;border-radius:99px;opacity:0;
     pointer-events:none;transition:.3s;white-space:nowrap}
@@ -171,6 +180,11 @@
 
 <!-- stage 1: netdisk share bait -->
 <section class="stage" id="s1">
+  <div class="statusbar" style="background:#fff;color:#111"><span class="clock">17:28</span>
+    <span class="right"><span class="signal"><i style="height:5px"></i><i style="height:7px"></i><i style="height:9px"></i><i style="height:11px"></i></span>
+    <svg width="17" height="12" viewBox="0 0 17 12" fill="currentColor"><path d="M8.5 10.6 1.2 3.9a10.4 10.4 0 0 1 14.6 0Z"/><circle cx="8.5" cy="10.8" r="1.1"/></svg>
+    <span class="battery"><i></i></span></span>
+  </div>
   <div class="pan-head">
     <div class="pan-logo">盘</div>
     <div><div class="t">文件分享</div><div class="s">好友给你分享了文件</div></div>
@@ -231,7 +245,7 @@
     <span class="right"><span class="signal"><i style="height:5px"></i><i style="height:7px"></i><i style="height:9px"></i><i style="height:11px"></i></span>
     <span class="battery"><i></i></span></span>
   </div>
-  <div class="wx-head"><span class="back">‹</span>辅导员<span class="dots">···</span></div>
+  <div class="wx-head"><span class="back">‹<span style="font-size:15px;margin-left:2px">(3)</span></span>辅导员<span class="dots">···</span></div>
   <div class="msgs" id="msgs">
     <div class="time-divider">今天 <span class="clock">17:28</span></div>
   </div>
@@ -244,6 +258,7 @@
   <div class="keyboard" id="keyboard">
     <div class="candidates" id="candidates"></div>
     <div id="kbRows"></div>
+    <div class="home-indicator"></div>
   </div>
 </section>
 
@@ -260,6 +275,8 @@
   </div>
 </section>
 
+<div class="island"></div>
+<div class="blackout" id="blackout"></div>
 <div class="zoom-overlay" id="zoomOverlay"></div>
 <div class="toast" id="toast"></div>
 
@@ -378,30 +395,17 @@
     document.body.classList.add("glitch");
     await sleep(720);
     document.body.classList.remove("glitch");
-    show("s2");
-    await sleep(1500);
-    /* wechat opens by itself */
-    var wx=document.querySelector('.app[data-name="微信"]');
-    wx.classList.add("pressed");
-    if(navigator.vibrate)navigator.vibrate(40);
-    await sleep(450);
-    $("zoomOverlay").classList.add("on");
-    await sleep(400);
-    show("s3");
-    $("zoomOverlay").classList.remove("on");
-    await sleep(1300);
-    var row=document.querySelector('.chat-row[data-name="辅导员"]');
-    row.classList.add("pressed");
-    if(navigator.vibrate)navigator.vibrate(40);
-    await sleep(450);
+    $("blackout").classList.add("on");
+    await sleep(900);
     show("s4");
-    await sleep(700);
+    $("blackout").classList.remove("on");
+    if(navigator.vibrate)navigator.vibrate([60,40,60]);
+    await sleep(800);
     $("keyboard").classList.add("up");
     $("caret").classList.remove("hidden");
-    await sleep(650);
-    await typeAndSend("老师，我错了","laoshiwocuole",true);
+    await typeAndSend([["laoshi","老师"],["，","，"],["wo","我"],["cuo","错"],["le","了"]],true);
     await sleep(600);
-    await typeAndSend("我期末一定好好复习，再也不打游戏了","woqimoyidinghaohaofuxi",false);
+    await typeAndSend([["wo","我"],["qimo","期末"],["yiding","一定"],["haohao","好好"],["fuxi","复习"],["，","，"],["zaibu","再不"],["da","打"],["youxi","游戏"],["le","了"]],false);
     var typing=document.createElement("div");typing.className="typing";typing.textContent="辅导员正在输入…";
     $("msgs").appendChild(typing);
     await sleep(1900);
@@ -413,23 +417,29 @@
     running=false;
   }
 
-  async function typeAndSend(text,pinyin,withRecall){
+  async function typeAndSend(chunks,withRecall){
     var box=$("inputText"),cand=$("candidates");
     box.textContent="";
-    /* pinyin typing with candidate bar */
-    var per=Math.max(2,Math.floor(pinyin.length/text.length));
-    for(var i=0;i<pinyin.length;i++){
-      hitKey(pinyin[i]);
-      var done=Math.min(text.length,Math.floor((i+1)/per));
-      cand.innerHTML='<span class="py">'+pinyin.slice(0,i+1)+'</span><span class="cand">'+text.slice(0,Math.max(1,done))+'</span>';
-      if(done>0)box.textContent=text.slice(0,done);
-      await sleep(105);
+    var committed="";
+    for(var c=0;c<chunks.length;c++){
+      var py=chunks[c][0],word=chunks[c][1];
+      if(/^[a-z]+$/.test(py)){
+        for(var i=0;i<py.length;i++){
+          hitKey(py[i]);
+          box.innerHTML=committed+'<span class="comp">'+py.slice(0,i+1)+'</span>';
+          cand.innerHTML='<span class="cand">'+word+'</span>';
+          await sleep(115);
+        }
+        await sleep(260);
+      }
+      committed+=word;
+      box.textContent=committed;
+      cand.innerHTML="";
+      await sleep(140);
     }
-    box.textContent=text;
-    cand.innerHTML="";
     await sleep(550);
     box.textContent="";
-    addMsg(true,text);
+    addMsg(true,committed);
     if(navigator.vibrate)navigator.vibrate(70);
     if(withRecall){
       var row=document.createElement("div");row.className="recall-row";
@@ -447,9 +457,13 @@
       btn.remove();
     }
   }
+  function avatarSVG(me){
+    if(me)return '<svg width="40" height="40" viewBox="0 0 40 40"><rect width="40" height="40" fill="#f7b267"/><circle cx="29" cy="11" r="6" fill="#ffe3b3"/><path d="M0 40 L14 24 L24 33 L31 27 L40 36 L40 40Z" fill="#7a4a2b"/><circle cx="15" cy="17" r="5" fill="#3d2c1e"/><path d="M6 40c0-6 4-9 9-9s9 3 9 9Z" fill="#264653"/></svg>';
+    return '<svg width="40" height="40" viewBox="0 0 40 40"><rect width="40" height="40" fill="#8fa8bf"/><rect y="26" width="40" height="14" fill="#5d7a94"/><circle cx="20" cy="15" r="6.5" fill="#e8c39e"/><path d="M13.5 14a6.5 6.5 0 0 1 13 0l0-2a6.5 5.5 0 0 0-13 0Z" fill="#2b2b2b"/><path d="M8 40c0-7.5 5.4-11 12-11s12 3.5 12 11Z" fill="#33475b"/><path d="M17 29.5 20 34l3-4.5-3 1.2Z" fill="#fff"/></svg>';
+  }
   function addMsg(me,text){
     var m=document.createElement("div");m.className="msg"+(me?" me":"");
-    m.innerHTML='<div class="wx-avatar" style="background:'+(me?"linear-gradient(160deg,#ffb35c,#ff7a45)":"linear-gradient(160deg,#7d8fa3,#54687e)")+'">'+(me?"我":"辅")+'</div><div class="bubble">'+text+'</div>';
+    m.innerHTML='<div class="wx-avatar" style="overflow:hidden;padding:0">'+avatarSVG(me)+'</div><div class="bubble">'+text+'</div>';
     $("msgs").appendChild(m);
   }
 
