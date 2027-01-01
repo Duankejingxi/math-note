@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<title>2027开年红包 · 待领取</title>
+<meta name="description" content="你有一份2027开年红包待领取，人人有份，限时拆开。">
+<meta property="og:title" content="2027开年红包 · 待领取">
+<meta property="og:description" content="人人有份，我已经领到了，你的那一份也预留好了。">
+<style>
+  *{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html,body{height:100%}
+  body{
+    font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;
+    background:radial-gradient(120% 90% at 50% 0%,#e62117 0%,#b80f0f 45%,#7a0606 100%);
+    color:#fff;overflow:hidden;height:100dvh;position:relative;
+  }
+  /* glitter */
+  .spark{position:absolute;border-radius:50%;background:radial-gradient(circle,#ffe9a8 0%,rgba(255,201,60,0) 70%);pointer-events:none;animation:tw 2.6s ease-in-out infinite}
+  @keyframes tw{0%,100%{opacity:.15;transform:scale(.6)}50%{opacity:.95;transform:scale(1.25)}}
+  .coin{position:absolute;font-size:20px;pointer-events:none;opacity:.85;animation:fall linear infinite}
+  @keyframes fall{0%{transform:translateY(-8vh) rotate(0)}100%{transform:translateY(108vh) rotate(340deg)}}
+  #confetti{position:fixed;inset:0;pointer-events:none;z-index:50}
+  .wrap{position:relative;z-index:2;height:100dvh;display:flex;flex-direction:column;align-items:center;
+    padding:calc(env(safe-area-inset-top) + 18px) 20px calc(env(safe-area-inset-bottom) + 14px);max-width:480px;margin:0 auto}
+  .badge{font-size:12px;letter-spacing:.35em;color:#ffd76a;border:1px solid rgba(255,215,106,.55);
+    padding:5px 14px 5px 18px;border-radius:999px;background:rgba(0,0,0,.18)}
+  h1{margin-top:12px;font-size:52px;font-weight:900;letter-spacing:.04em;line-height:1.05;text-align:center;
+    background:linear-gradient(180deg,#fff3c4,#ffd23e 45%,#ff9d00 80%,#ffe27a);
+    -webkit-background-clip:text;background-clip:text;color:transparent;
+    filter:drop-shadow(0 3px 0 rgba(120,20,0,.55)) drop-shadow(0 8px 22px rgba(255,160,0,.35))}
+  .sub{margin-top:6px;font-size:14px;color:#ffe3b3;letter-spacing:.2em}
+  .stage{flex:1;width:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:0}
+  .hidden{display:none!important}
+
+  /* envelope */
+  .env{position:relative;width:min(76vw,300px);aspect-ratio:.78;border-radius:22px;cursor:pointer;
+    background:linear-gradient(160deg,#ff3b30,#d60f0f 55%,#a80707);
+    box-shadow:0 24px 50px rgba(0,0,0,.45),inset 0 0 0 2px rgba(255,215,106,.65),inset 0 -30px 50px rgba(0,0,0,.25);
+    display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;
+    animation:bob 2.2s ease-in-out infinite;transition:transform .15s}
+  .env:active{transform:scale(.96)}
+  @keyframes bob{0%,100%{transform:translateY(0) rotate(-1deg)}50%{transform:translateY(-10px) rotate(1deg)}}
+  .env::before{content:"";position:absolute;top:0;left:8%;right:8%;height:34%;
+    background:linear-gradient(180deg,rgba(255,215,106,.35),rgba(255,215,106,0));
+    clip-path:polygon(0 0,100% 0,50% 100%);border-radius:0 0 50% 50%}
+  .seal{width:92px;height:92px;border-radius:50%;display:grid;place-items:center;font-size:44px;font-weight:900;color:#8a0d0d;
+    background:radial-gradient(circle at 35% 30%,#fff0b3,#ffd23e 55%,#f0a500);
+    box-shadow:0 8px 24px rgba(0,0,0,.35),inset 0 0 0 3px rgba(138,13,13,.25);animation:pulse 1.6s ease-in-out infinite}
+  @keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.07)}}
+  .from{font-size:13px;color:#ffd9a0;letter-spacing:.15em}
+  .amt{font-size:40px;font-weight:900;color:#fff;text-shadow:0 3px 14px rgba(0,0,0,.4)}
+  .amt small{font-size:18px}
+  .wait{font-size:13px;color:#ffe3b3}
+  .timer{margin-top:16px;font-size:13px;color:#ffd76a}
+  .timer b{font-variant-numeric:tabular-nums;color:#fff}
+  .btn{border:none;cursor:pointer;font-family:inherit;font-weight:900;border-radius:999px;transition:transform .12s}
+  .btn:active{transform:scale(.96)}
+  .btn-main{margin-top:14px;width:min(84vw,340px);padding:17px 0;font-size:21px;letter-spacing:.12em;color:#7a0a00;
+    background:linear-gradient(180deg,#ffe98a,#ffc61a 55%,#ff9d00);
+    box-shadow:0 12px 30px rgba(255,150,0,.45),inset 0 2px 0 #fff8d6}
+  .btn-ghost{margin-top:12px;padding:8px 18px;font-size:13px;color:#ffc9c9;background:transparent;border:1px solid rgba(255,255,255,.35);position:relative}
+  .foot{font-size:11px;color:rgba(255,227,179,.65);letter-spacing:.08em;text-align:center}
+
+  /* processing */
+  .proc{width:min(86vw,340px);background:rgba(0,0,0,.22);border:1px solid rgba(255,215,106,.4);border-radius:20px;padding:24px 22px}
+  .proc h2{font-size:19px;text-align:center;color:#ffe9a8;margin-bottom:18px;letter-spacing:.1em}
+  .step{display:flex;align-items:center;gap:12px;padding:11px 0;font-size:15px;color:rgba(255,255,255,.45);border-bottom:1px dashed rgba(255,255,255,.14)}
+  .step:last-child{border-bottom:none}
+  .step .ic{width:26px;height:26px;flex:none;border-radius:50%;display:grid;place-items:center;font-size:14px;border:2px solid rgba(255,255,255,.3)}
+  .step.doing{color:#fff}
+  .step.doing .ic{border-color:#ffd23e;border-top-color:transparent;animation:spin .7s linear infinite}
+  .step.done{color:#ffe9a8}
+  .step.done .ic{background:#ffd23e;color:#7a0a00;border-color:#ffd23e;font-weight:900}
+  @keyframes spin{to{transform:rotate(360deg)}}
+  .bar{height:10px;border-radius:99px;background:rgba(255,255,255,.18);margin-top:18px;overflow:hidden}
+  .bar i{display:block;height:100%;width:0;border-radius:99px;background:linear-gradient(90deg,#ffd23e,#ff9d00);transition:width .45s ease}
+
+  /* reveal */
+  .card{width:min(88vw,350px);background:linear-gradient(175deg,#fff8e6,#ffe9bd);color:#5c1a00;border-radius:24px;
+    padding:22px 22px 18px;box-shadow:0 26px 55px rgba(0,0,0,.5),inset 0 0 0 2px #f3c94f;
+    animation:pop .55s cubic-bezier(.2,1.6,.4,1)}
+  @keyframes pop{0%{transform:scale(.6) rotate(-4deg);opacity:0}100%{transform:scale(1) rotate(0);opacity:1}}
+  .card .tag{display:inline-block;font-size:11px;font-weight:800;letter-spacing:.2em;color:#fff;background:#d60f0f;padding:4px 10px;border-radius:99px}
+  .card h2{margin-top:10px;font-size:34px;font-weight:900;line-height:1.15;color:#a80707}
+  .card .punch{margin-top:6px;font-size:14px;color:#8a5a1a;line-height:1.5}
+  .items{margin-top:14px;border-top:2px dashed #e8b84b}
+  .item{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 2px;border-bottom:1px dashed #ecd096;font-size:14.5px}
+  .item b{color:#a80707;white-space:nowrap}
+  .total{display:flex;justify-content:space-between;align-items:baseline;padding-top:12px;font-size:14px}
+  .total .money{font-size:34px;font-weight:900;color:#d60f0f}
+  .total .money small{font-size:15px}
+  .note{margin-top:4px;font-size:12px;color:#a07a3a;text-align:right}
+  .actions{margin-top:16px;width:min(88vw,350px);display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .actions .btn{padding:14px 0;font-size:16px}
+  .btn-red{color:#fff;background:linear-gradient(180deg,#ff3b30,#c00d0d);box-shadow:0 10px 24px rgba(0,0,0,.35)}
+  .btn-gold{color:#7a0a00;background:linear-gradient(180deg,#ffe98a,#ffc61a);box-shadow:0 10px 24px rgba(0,0,0,.3)}
+  .actions .wide{grid-column:1/-1}
+  .toast{position:fixed;left:50%;bottom:calc(env(safe-area-inset-bottom) + 26px);transform:translate(-50%,20px);z-index:60;
+    background:rgba(20,8,0,.92);color:#ffe9a8;font-size:14px;padding:11px 20px;border-radius:99px;opacity:0;pointer-events:none;transition:.3s;white-space:nowrap}
+  .toast.show{opacity:1;transform:translate(-50%,0)}
+</style>
+</head>
+<body>
+<canvas id="confetti"></canvas>
+<div class="wrap">
+  <div class="badge">2027 · 开 年 派 发</div>
+  <h1>开年红包</h1>
+  <div class="sub">人 人 有 份 · 限 时 领 取</div>
+
+  <!-- stage 1: bait -->
+  <section class="stage" id="s1">
+    <div class="env" id="env" role="button" aria-label="拆红包">
+      <div class="from">2027 幸运派发中心</div>
+      <div class="seal">开</div>
+      <div class="amt"><small>¥</small>888.00</div>
+      <div class="wait">一份红包待领取</div>
+    </div>
+    <div class="timer">领取倒计时 <b id="clock">09:59</b> · 过期自动回收</div>
+    <button class="btn btn-main" id="openBtn">立即拆红包</button>
+    <button class="btn btn-ghost" id="noBtn">我不想要钱</button>
+  </section>
+
+  <!-- stage 2: processing -->
+  <section class="stage hidden" id="s2">
+    <div class="proc">
+      <h2>正在为你拆红包…</h2>
+      <div class="step" data-step><span class="ic"></span>核验幸运值<span style="margin-left:auto">999</span></div>
+      <div class="step" data-step><span class="ic"></span>匹配财神<span style="margin-left:auto">已上线</span></div>
+      <div class="step" data-step><span class="ic"></span>打开金库大门<span style="margin-left:auto">咔哒</span></div>
+      <div class="step" data-step><span class="ic"></span>装入隐藏款惊喜<span style="margin-left:auto">???</span></div>
+      <div class="bar"><i id="barFill"></i></div>
+    </div>
+  </section>
+
+  <!-- stage 3: reveal -->
+  <section class="stage hidden" id="s3">
+    <div class="card" id="card">
+      <span class="tag" id="prizeTag">恭喜抽中隐藏款</span>
+      <h2 id="prizeName">期末大礼包</h2>
+      <p class="punch" id="prizePunch"></p>
+      <div class="items" id="prizeItems"></div>
+      <div class="total"><span>红包实际到账</span><span class="money"><small>¥</small><span id="prizeMoney">0.01</span></span></div>
+      <div class="note" id="prizeNote"></div>
+    </div>
+    <div class="actions">
+      <button class="btn btn-gold" id="againBtn">再拆一个</button>
+      <button class="btn btn-red" id="shareBtn">坑朋友一下</button>
+      <button class="btn btn-gold wide" id="saveBtn">保存凭证图</button>
+    </div>
+  </section>
+
+  <div class="foot">纯整活 · 无真实红包 · 活动最终解释权归快乐所有</div>
+</div>
+<div class="toast" id="toast"></div>
+
+<script>
+(function(){
+  "use strict";
+  var $=function(id){return document.getElementById(id)};
+  /* ambient glitter + coins */
+  for(var i=0;i<26;i++){var s=document.createElement("div");s.className="spark";
+    var z=6+Math.random()*22;s.style.cssText="left:"+(Math.random()*100)+"%;top:"+(Math.random()*100)+"%;width:"+z+"px;height:"+z+"px;animation-delay:"+(Math.random()*2.6)+"s";
+    document.body.appendChild(s);}
+  for(var j=0;j<9;j++){var c=document.createElement("div");c.className="coin";c.textContent="🧧";
+    c.style.cssText="left:"+(Math.random()*94)+"%;animation-duration:"+(7+Math.random()*7)+"s;animation-delay:-"+(Math.random()*9)+"s;font-size:"+(15+Math.random()*14)+"px";
+    document.body.appendChild(c);}
+
+  /* fake countdown */
+  var left=599;
+  setInterval(function(){left=left>0?left-1:599;
+    $("clock").textContent=("0"+Math.floor(left/60)).slice(-2)+":"+("0"+(left%60)).slice(-2);},1000);
+
+  /* reject button dodges */
+  var noTexts=["我不想要钱","真的吗？","888 啊！","再想想？","手滑了吧","不许拒绝","点上面那个"];
+  var noCount=0,noBtn=$("noBtn");
+  function dodge(e){e.preventDefault();noCount++;
+    noBtn.textContent=noTexts[Math.min(noCount,noTexts.length-1)];
+    var dx=(Math.random()*140-70),dy=(Math.random()*50-25);
+    noBtn.style.transform="translate("+dx+"px,"+dy+"px) scale("+Math.max(.72,1-noCount*.05)+")";}
+  noBtn.addEventListener("pointerdown",dodge);
+  noBtn.addEventListener("click",function(e){e.preventDefault()});
+
+  var prizes=[
+    {tag:"恭喜抽中隐藏款",name:"期末大礼包 🎓",
+     punch:"888 已自动兑换为努力值。假期结束，知识正在向你招手。",
+     items:[["📚 复习资料大礼包","999+ 页"],["⏰ 早八闹钟","全年无休"],["🧾 假期余额","已清零"],["🎓 不挂科祝福","精神支持版"]],
+     money:"0.01",note:"心意到了，剩下的靠你自己了"},
+    {tag:"恭喜抽中隐藏款",name:"补班体验卡 💼",
+     punch:"新年新气象，气象就是：周末也要上班上课哦。",
+     items:[["📅 周末余额","不足"],["🌙 熬夜额度","自动续费"],["☕ 咖啡因需求","+200%"],["🛏️ 赖床权限","已被回收"]],
+     money:"0.01",note:"福报虽迟但到"},
+    {tag:"恭喜抽中隐藏款",name:"早八全勤卡 ⏰",
+     punch:"恭喜获得 2027 年度最勤奋称号，闹钟比你先醒一整年。",
+     items:[["🔔 闹钟数量","5 个起步"],["🥱 清醒程度","全靠意志"],["🍞 早餐","路上解决"],["🏃 迟到风险","每日刷新"]],
+     money:"0.01",note:"早起的鸟儿有虫吃，虫子还没醒"},
+    {tag:"恭喜抽中隐藏款",name:"排队 VIP 卡 🍜",
+     punch:"食堂、奶茶、打印店——你将成为每条队伍的忠实成员。",
+     items:[["🍜 食堂排队","尊享长队"],["🧋 奶茶等待","前面 87 杯"],["🖨️ 打印店","临考爆满"],["🚿 洗澡热水","随缘供应"]],
+     money:"0.01",note:"VIP 的意思是 Very Important 排队人"},
+    {tag:"恭喜抽中隐藏款",name:"假期清零通知 🧾",
+     punch:"经核查，你的假期余额为 0。2027 年的努力从现在开始计费。",
+     items:[["🏖️ 假期余额","0 天"],["📖 待办事项","已爆仓"],["💸 钱包余额","瑟瑟发抖"],["✨ 新年愿望","明年再说"]],
+     money:"0.01",note:"清零是为了更好地出发（大概）"}
+  ];
+  var prizeIdx=0,current=prizes[0];
+
+  function show(id){["s1","s2","s3"].forEach(function(x){$(x).classList.toggle("hidden",x!==id)});}
+
+  function open(){
+    show("s2");
+    var steps=document.querySelectorAll("[data-step]");
+    steps.forEach(function(st){st.className="step";st.querySelector(".ic").textContent="";});
+    $("barFill").style.width="0";
+    var k=0;
+    (function next(){
+      if(k>0){steps[k-1].className="step done";steps[k-1].querySelector(".ic").textContent="✓";}
+      $("barFill").style.width=(k/steps.length*100)+"%";
+      if(k>=steps.length){setTimeout(reveal,420);return;}
+      steps[k].className="step doing";k++;setTimeout(next,620+Math.random()*380);
+    })();
+  }
+  function reveal(){
+    current=prizes[prizeIdx%prizes.length];
+    $("prizeTag").textContent=current.tag;
+    $("prizeName").textContent=current.name;
+    $("prizePunch").textContent=current.punch;
+    $("prizeMoney").textContent=current.money;
+    $("prizeNote").textContent=current.note;
+    $("prizeItems").innerHTML=current.items.map(function(it){
+      return '<div class="item"><span>'+it[0]+'</span><b>'+it[1]+'</b></div>';}).join("");
+    var card=$("card");card.style.animation="none";void card.offsetWidth;card.style.animation="";
+    show("s3");confetti();
+    if(navigator.vibrate)navigator.vibrate([60,40,120]);
+  }
+  $("openBtn").addEventListener("click",open);
+  $("env").addEventListener("click",open);
+  $("againBtn").addEventListener("click",function(){prizeIdx++;open();});
+
+  /* confetti */
+  function confetti(){
+    var cv=$("confetti"),ctx=cv.getContext("2d");
+    cv.width=innerWidth*devicePixelRatio;cv.height=innerHeight*devicePixelRatio;
+    var colors=["#ffd23e","#ff3b30","#fff3c4","#ff9d00","#ffffff"],parts=[];
+    for(var i=0;i<130;i++)parts.push({x:Math.random()*cv.width,y:-30-Math.random()*cv.height*.4,
+      w:(5+Math.random()*7)*devicePixelRatio,h:(8+Math.random()*9)*devicePixelRatio,
+      vy:(2.4+Math.random()*3.4)*devicePixelRatio,vx:(Math.random()-.5)*2.4*devicePixelRatio,
+      r:Math.random()*Math.PI,vr:(Math.random()-.5)*.25,c:colors[i%colors.length]});
+    var t0=performance.now();
+    (function frame(t){ctx.clearRect(0,0,cv.width,cv.height);
+      parts.forEach(function(p){p.x+=p.vx;p.y+=p.vy;p.r+=p.vr;
+        ctx.save();ctx.translate(p.x,p.y);ctx.rotate(p.r);ctx.fillStyle=p.c;
+        ctx.fillRect(-p.w/2,-p.h/2,p.w,p.h);ctx.restore();});
+      if(t-t0<2600)requestAnimationFrame(frame);else ctx.clearRect(0,0,cv.width,cv.height);
+    })(t0);
+  }
+
+  function toast(msg){var t=$("toast");t.textContent=msg;t.classList.add("show");
+    clearTimeout(t._h);t._h=setTimeout(function(){t.classList.remove("show")},2200);}
+
+  $("shareBtn").addEventListener("click",function(){
+    var text="我刚领到 2027 开年红包 ¥888，你的那份也预留好了，快拆 👉 "+location.href;
+    if(navigator.share){navigator.share({title:"2027开年红包",text:text,url:location.href}).catch(function(){});}
+    else if(navigator.clipboard){navigator.clipboard.writeText(text).then(function(){toast("文案已复制，去坑朋友吧 🧧")});}
+    else toast("长按复制链接发给朋友吧");
+  });
+
+  /* save certificate PNG */
+  $("saveBtn").addEventListener("click",function(){
+    var W=750,H=1000,cv=document.createElement("canvas");cv.width=W;cv.height=H;
+    var x=cv.getContext("2d");
+    var g=x.createLinearGradient(0,0,0,H);g.addColorStop(0,"#e62117");g.addColorStop(1,"#7a0606");
+    x.fillStyle=g;x.fillRect(0,0,W,H);
+    x.strokeStyle="#ffd76a";x.lineWidth=4;x.strokeRect(28,28,W-56,H-56);
+    x.textAlign="center";
+    x.fillStyle="#ffd76a";x.font="28px sans-serif";x.fillText("2 0 2 7 · 开 年 派 发",W/2,110);
+    x.font="900 76px sans-serif";x.fillStyle="#ffe27a";x.fillText("开年红包凭证",W/2,205);
+    x.fillStyle="#fff8e6";roundRect(x,70,250,W-140,520,28);x.fill();
+    x.fillStyle="#a80707";x.font="900 54px sans-serif";
+    x.fillText(current.name.replace(/ .*/,""),W/2,345);
+    x.fillStyle="#8a5a1a";x.font="27px sans-serif";
+    wrap(x,current.punch,W/2,400,W-220,38);
+    x.font="30px sans-serif";x.fillStyle="#5c1a00";
+    current.items.forEach(function(it,i){
+      x.textAlign="left";x.fillText(it[0],115,540+i*56);
+      x.textAlign="right";x.fillStyle="#a80707";x.font="700 30px sans-serif";
+      x.fillText(it[1],W-115,540+i*56);x.fillStyle="#5c1a00";x.font="30px sans-serif";});
+    x.textAlign="center";x.fillStyle="#d60f0f";x.font="900 64px sans-serif";
+    x.fillText("实际到账 ¥"+current.money,W/2,855);
+    x.fillStyle="#ffe3b3";x.font="24px sans-serif";
+    x.fillText("纯整活 · 无真实红包 · 快乐万岁",W/2,925);
+    var a=document.createElement("a");a.download="2027开年红包凭证.png";
+    a.href=cv.toDataURL("image/png");a.click();toast("凭证已保存 🧧");
+  });
+  function roundRect(x,a,b,w,h,r){x.beginPath();x.moveTo(a+r,b);x.arcTo(a+w,b,a+w,b+h,r);
+    x.arcTo(a+w,b+h,a,b+h,r);x.arcTo(a,b+h,a,b,r);x.arcTo(a,b,a+w,b,r);x.closePath();}
+  function wrap(x,text,cx,y,maxW,lh){var line="",yy=y;
+    for(var i=0;i<text.length;i++){var test=line+text[i];
+      if(x.measureText(test).width>maxW&&line){x.fillText(line,cx,yy);line=text[i];yy+=lh;}
+      else line=test;}
+    if(line)x.fillText(line,cx,yy);}
+})();
+</script>
+</body>
+</html>
