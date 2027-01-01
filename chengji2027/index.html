@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<title>期末成绩查询 · 教务系统</title>
+<meta name="description" content="2026-2027学年第一学期期末成绩已发布，点击查询。">
+<meta property="og:title" content="期末成绩已发布 · 点击查询">
+<meta property="og:description" content="内部查询通道，名额有限，请勿外传。">
+<style>
+  *{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html,body{height:100%}
+  body{font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;
+    background:linear-gradient(180deg,#0d3b8c 0,#1256c4 210px,#eef2f8 211px,#e7edf6 100%);
+    color:#1c2b45;overflow:hidden;height:100dvh}
+  .wrap{height:100dvh;max-width:480px;margin:0 auto;display:flex;flex-direction:column;
+    padding:calc(env(safe-area-inset-top) + 16px) 18px calc(env(safe-area-inset-bottom) + 12px)}
+  .topbar{display:flex;align-items:center;gap:10px;color:#fff}
+  .crest{width:42px;height:42px;border-radius:50%;flex:none;display:grid;place-items:center;font-size:21px;
+    background:rgba(255,255,255,.16);border:1.5px solid rgba(255,255,255,.65)}
+  .topbar .sys{font-size:19px;font-weight:800;letter-spacing:.14em}
+  .topbar .en{font-size:10px;letter-spacing:.22em;opacity:.75;margin-top:2px}
+  .topbar .term{margin-left:auto;text-align:right;font-size:11px;line-height:1.5;opacity:.9}
+  .stage{flex:1;display:flex;flex-direction:column;justify-content:center;min-height:0}
+  .hidden{display:none!important}
+  .card{background:#fff;border-radius:18px;box-shadow:0 18px 44px rgba(13,43,99,.22);padding:24px 22px;position:relative}
+  .notice{display:flex;align-items:center;gap:8px;font-size:12.5px;color:#b45309;background:#fff7e6;
+    border:1px solid #f5d9a0;border-radius:10px;padding:9px 12px;line-height:1.45}
+  h1{font-size:30px;font-weight:900;text-align:center;margin:20px 0 6px;letter-spacing:.06em;color:#0d2f6e}
+  .sem{text-align:center;font-size:14px;color:#5b6b85}
+  .status{margin:22px auto 4px;width:fit-content;display:flex;align-items:center;gap:9px;
+    font-size:15px;font-weight:800;color:#0a7d42;background:#e7f7ee;border:1px solid #a9dfc0;
+    padding:9px 18px;border-radius:999px}
+  .dot{width:9px;height:9px;border-radius:50%;background:#12b76a;animation:blink 1.1s ease-in-out infinite}
+  @keyframes blink{0%,100%{opacity:1}50%{opacity:.25}}
+  .queue{text-align:center;font-size:12.5px;color:#8494ad;margin-top:12px}
+  .queue b{color:#d92d20;font-variant-numeric:tabular-nums}
+  .btn{border:none;cursor:pointer;font-family:inherit;font-weight:900;border-radius:14px;transition:transform .12s;width:100%}
+  .btn:active{transform:scale(.97)}
+  .btn-main{margin-top:22px;padding:17px 0;font-size:20px;letter-spacing:.18em;color:#fff;
+    background:linear-gradient(180deg,#1a6ae0,#0d4cb0);box-shadow:0 12px 26px rgba(18,86,196,.4)}
+  .warn{margin-top:14px;text-align:center;font-size:12px;color:#98a6bc;line-height:1.6}
+  .foot{text-align:center;font-size:10.5px;color:#a5b2c6;padding-top:10px}
+
+  .proc h2{font-size:19px;text-align:center;color:#0d2f6e;margin-bottom:16px;letter-spacing:.08em}
+  .step{display:flex;align-items:center;gap:12px;padding:12px 2px;font-size:15px;color:#9db0ca;border-bottom:1px dashed #dde6f2}
+  .step:last-of-type{border-bottom:none}
+  .step .ic{width:26px;height:26px;flex:none;border-radius:50%;display:grid;place-items:center;font-size:14px;border:2px solid #c6d4ea}
+  .step.doing{color:#1c2b45}
+  .step.doing .ic{border-color:#1256c4;border-top-color:transparent;animation:spin .7s linear infinite}
+  .step.done{color:#0a7d42}
+  .step.done .ic{background:#12b76a;color:#fff;border-color:#12b76a;font-weight:900}
+  @keyframes spin{to{transform:rotate(360deg)}}
+  .bar{height:10px;border-radius:99px;background:#e3ebf7;margin-top:18px;overflow:hidden}
+  .bar i{display:block;height:100%;width:0;border-radius:99px;background:linear-gradient(90deg,#1a6ae0,#12b76a);transition:width .45s ease}
+
+  .report{animation:pop .5s cubic-bezier(.2,1.5,.4,1);overflow:hidden}
+  @keyframes pop{0%{transform:scale(.82);opacity:0}100%{transform:scale(1);opacity:1}}
+  .report h2{font-size:23px;font-weight:900;color:#0d2f6e;text-align:center;letter-spacing:.1em}
+  .report .meta{text-align:center;font-size:12px;color:#8494ad;margin:5px 0 14px}
+  table{width:100%;border-collapse:collapse;font-size:15px}
+  th{font-size:12px;color:#8494ad;font-weight:700;text-align:left;padding:7px 8px;border-bottom:2px solid #d7e2f1}
+  th:last-child,td:last-child{text-align:right}
+  td{padding:10px 8px;border-bottom:1px dashed #e1e9f4}
+  td.score{font-weight:900;font-size:19px;color:#d92d20;font-variant-numeric:tabular-nums}
+  td.score.pass{color:#0a7d42}
+  .fail-tag{font-size:10.5px;font-weight:800;color:#fff;background:#d92d20;border-radius:5px;padding:2px 6px;margin-left:7px;vertical-align:2px}
+  .summary{display:flex;justify-content:space-between;margin-top:14px;background:#fdf0ef;border:1px solid #f6c9c5;
+    border-radius:12px;padding:12px 14px;font-size:13px;color:#7a271a}
+  .summary b{display:block;font-size:21px;color:#d92d20;margin-top:2px}
+  .stamp{position:absolute;right:16px;top:64px;transform:rotate(14deg);color:#d92d20;
+    border:3px solid #d92d20;border-radius:8px;padding:4px 10px;font-size:17px;font-weight:900;letter-spacing:.25em;
+    opacity:.88;mask-image:radial-gradient(circle,#000 78%,transparent 100%)}
+  .punch{margin-top:14px;font-size:13.5px;line-height:1.65;color:#40536f;background:#f2f6fd;border-radius:12px;padding:12px 14px}
+  .punch b{color:#0d2f6e}
+  .actions{margin-top:14px;display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .actions .btn{padding:14px 0;font-size:15.5px}
+  .btn-blue{color:#fff;background:linear-gradient(180deg,#1a6ae0,#0d4cb0);box-shadow:0 10px 22px rgba(18,86,196,.35)}
+  .btn-white{color:#0d4cb0;background:#fff;border:1.5px solid #b9cfea}
+  .actions .wide{grid-column:1/-1}
+  .toast{position:fixed;left:50%;bottom:calc(env(safe-area-inset-bottom) + 26px);transform:translate(-50%,20px);z-index:60;
+    background:rgba(10,24,48,.94);color:#fff;font-size:14px;padding:12px 20px;border-radius:12px;opacity:0;
+    pointer-events:none;transition:.3s;max-width:88vw;text-align:center;line-height:1.5}
+  .toast.show{opacity:1;transform:translate(-50%,0)}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="topbar">
+    <div class="crest">🎓</div>
+    <div><div class="sys">教务管理系统</div><div class="en">ACADEMIC AFFAIRS SYSTEM</div></div>
+    <div class="term">2026-2027 学年<br>第一学期</div>
+  </div>
+
+  <!-- stage 1: bait -->
+  <section class="stage" id="s1">
+    <div class="card">
+      <div class="notice">⚠️ 系统通知：本学期期末成绩已提前发布，查询通道限时开放。</div>
+      <h1>期末成绩查询</h1>
+      <div class="sem">2026-2027 学年第一学期 · 全部课程</div>
+      <div class="status"><span class="dot"></span>成绩状态：已发布</div>
+      <div class="queue">当前排队查询人数 <b id="queueNum">1,284</b> 人 · 服务器繁忙</div>
+      <button class="btn btn-main" id="queryBtn">立即查询成绩</button>
+      <div class="warn">内部查询通道，请勿外传<br>查询结果以教务处最终公布为准</div>
+    </div>
+  </section>
+
+  <!-- stage 2: processing -->
+  <section class="stage hidden" id="s2">
+    <div class="card proc">
+      <h2>正在查询，请勿刷新…</h2>
+      <div class="step" data-step><span class="ic"></span>连接教务服务器</div>
+      <div class="step" data-step><span class="ic"></span>核验学生身份</div>
+      <div class="step" data-step><span class="ic"></span>调取成绩单</div>
+      <div class="step" data-step><span class="ic"></span>计算绩点与排名</div>
+      <div class="bar"><i id="barFill"></i></div>
+    </div>
+  </section>
+
+  <!-- stage 3: reveal -->
+  <section class="stage hidden" id="s3">
+    <div class="card report" id="report">
+      <div class="stamp">补考预警</div>
+      <h2>成绩单</h2>
+      <div class="meta">2026-2027 学年第一学期 · 查询时间 <span id="queryTime"></span></div>
+      <table>
+        <tr><th>课程名称</th><th>学分</th><th>成绩</th></tr>
+        <tr><td>高等数学</td><td>5.0</td><td class="score" data-score>59<span class="fail-tag">不及格</span></td></tr>
+        <tr><td>大学英语</td><td>3.0</td><td class="score" data-score>58<span class="fail-tag">不及格</span></td></tr>
+        <tr><td>计算机导论</td><td>2.5</td><td class="score" data-score>59<span class="fail-tag">不及格</span></td></tr>
+        <tr><td>思想政治理论</td><td>2.0</td><td class="score" data-score>57<span class="fail-tag">不及格</span></td></tr>
+        <tr><td>体育</td><td>1.0</td><td class="score pass">60</td></tr>
+      </table>
+      <div class="summary">
+        <span>平均绩点<b id="gpa">0.59</b></span>
+        <span>不及格门数<b>4 门</b></span>
+        <span>班级排名<b>47 / 47</b></span>
+      </div>
+      <p class="punch">先别慌——<b>这不是你的真成绩。</b>1 月 4 号才开考呢，成绩单哪来的？这是 2027 给你的复习提醒：现在开始看书，还来得及。🎉 新年快乐！</p>
+    </div>
+    <div class="actions">
+      <button class="btn btn-white" id="reviewBtn">申请成绩复核</button>
+      <button class="btn btn-blue" id="shareBtn">坑室友一下</button>
+      <button class="btn btn-white wide" id="saveBtn">保存成绩单</button>
+    </div>
+  </section>
+
+  <div class="foot">非官方整活页面 · 与任何学校教务系统无关</div>
+</div>
+<div class="toast" id="toast"></div>
+
+<script>
+(function(){
+  "use strict";
+  var $=function(id){return document.getElementById(id)};
+  var q=1284;
+  setInterval(function(){q+=Math.floor(Math.random()*17)-4;
+    $("queueNum").textContent=q.toLocaleString("en-US");},1600);
+
+  function show(id){["s1","s2","s3"].forEach(function(x){$(x).classList.toggle("hidden",x!==id)});}
+  function toast(msg){var t=$("toast");t.textContent=msg;t.classList.add("show");
+    clearTimeout(t._h);t._h=setTimeout(function(){t.classList.remove("show")},2600);}
+
+  $("queryBtn").addEventListener("click",function(){
+    show("s2");
+    var steps=document.querySelectorAll("[data-step]");
+    steps.forEach(function(st){st.className="step";st.querySelector(".ic").textContent="";});
+    $("barFill").style.width="0";
+    var k=0;
+    (function next(){
+      if(k>0){steps[k-1].className="step done";steps[k-1].querySelector(".ic").textContent="✓";}
+      $("barFill").style.width=(k/steps.length*100)+"%";
+      if(k>=steps.length){setTimeout(reveal,520);return;}
+      steps[k].className="step doing";k++;setTimeout(next,780+Math.random()*520);
+    })();
+  });
+  function reveal(){
+    var d=new Date(),p=function(n){return ("0"+n).slice(-2)};
+    $("queryTime").textContent=d.getFullYear()+"-"+p(d.getMonth()+1)+"-"+p(d.getDate())+" "+p(d.getHours())+":"+p(d.getMinutes());
+    show("s3");
+    if(navigator.vibrate)navigator.vibrate([80,50,80,50,200]);
+  }
+
+  /* review: the more you appeal, the more you lose */
+  var reviews=[
+    {msg:"复核完成：阅卷无误。另发现卷面潦草，扣 2 分。",cut:2},
+    {msg:"二次复核：老师说态度不端正，再扣 3 分。",cut:3},
+    {msg:"复核通道已关闭。老师说：再查下去体育也要挂了。",cut:0}
+  ],ri=0;
+  $("reviewBtn").addEventListener("click",function(){
+    if(ri>=reviews.length){toast("别点了，体育老师在看着你。");return;}
+    var r=reviews[ri++];toast(r.msg);
+    if(r.cut>0){
+      document.querySelectorAll("[data-score]").forEach(function(td){
+        var n=parseInt(td.firstChild.textContent,10)-r.cut;
+        td.firstChild.textContent=n;});
+      $("gpa").textContent=(parseFloat($("gpa").textContent)-r.cut/20).toFixed(2);
+    }
+    if(navigator.vibrate)navigator.vibrate(120);
+  });
+
+  $("shareBtn").addEventListener("click",function(){
+    var text="期末成绩能提前查了！内部通道，我刚查完，你也快查，别外传 👉 "+location.href;
+    if(navigator.share){navigator.share({title:"期末成绩查询",text:text,url:location.href}).catch(function(){});}
+    else if(navigator.clipboard){navigator.clipboard.writeText(text).then(function(){toast("文案已复制，去坑室友吧 😈")});}
+    else toast("长按复制链接发给室友吧");
+  });
+
+  $("saveBtn").addEventListener("click",function(){
+    var W=750,H=1000,cv=document.createElement("canvas");cv.width=W;cv.height=H;
+    var x=cv.getContext("2d");
+    x.fillStyle="#0d3b8c";x.fillRect(0,0,W,190);
+    x.fillStyle="#eef2f8";x.fillRect(0,190,W,H-190);
+    x.textAlign="center";x.fillStyle="#fff";
+    x.font="900 52px sans-serif";x.fillText("期末成绩单",W/2,95);
+    x.font="26px sans-serif";x.fillStyle="#c9dbfa";
+    x.fillText("2026-2027 学年第一学期",W/2,145);
+    x.fillStyle="#fff";roundRect(x,55,235,W-110,560,24);x.fill();
+    var rows=[["高等数学","59"],["大学英语","58"],["计算机导论","59"],["思想政治理论","57"],["体育","60"]];
+    x.font="34px sans-serif";
+    rows.forEach(function(r,i){var y=330+i*88;
+      x.textAlign="left";x.fillStyle="#1c2b45";x.fillText(r[0],100,y);
+      x.textAlign="right";x.font="900 44px sans-serif";
+      x.fillStyle=r[1]==="60"?"#0a7d42":"#d92d20";x.fillText(r[1],W-100,y);
+      x.font="34px sans-serif";
+      x.strokeStyle="#e1e9f4";x.beginPath();x.moveTo(100,y+28);x.lineTo(W-100,y+28);x.stroke();});
+    x.save();x.translate(W-190,300);x.rotate(.24);
+    x.strokeStyle="#d92d20";x.lineWidth=4;x.strokeRect(-105,-38,210,76);
+    x.fillStyle="#d92d20";x.font="900 40px sans-serif";x.textAlign="center";
+    x.fillText("补考预警",0,14);x.restore();
+    x.textAlign="center";x.fillStyle="#d92d20";x.font="900 40px sans-serif";
+    x.fillText("平均绩点 0.59 · 班级排名 47/47",W/2,875);
+    x.fillStyle="#8494ad";x.font="25px sans-serif";
+    x.fillText("纯整活 · 这不是真成绩 · 新年快乐",W/2,930);
+    var a=document.createElement("a");a.download="期末成绩单.png";
+    a.href=cv.toDataURL("image/png");a.click();toast("成绩单已保存 😈");
+  });
+  function roundRect(x,a,b,w,h,r){x.beginPath();x.moveTo(a+r,b);x.arcTo(a+w,b,a+w,b+h,r);
+    x.arcTo(a+w,b+h,a,b+h,r);x.arcTo(a,b+h,a,b,r);x.arcTo(a,b,a+w,b,r);x.closePath();}
+})();
+</script>
+</body>
+</html>
